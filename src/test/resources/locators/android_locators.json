@@ -1,0 +1,30 @@
+{
+  "userName": {
+    "type": "xpath",
+    "value": "//android.widget.TextView[@text='standard_user']"
+  },
+  "loginButton": {
+    "type": "accessibilityId",
+    "value": "test-LOGIN"
+  },
+  "product": {
+    "type": "xpath",
+    "value": "//android.widget.TextView[@text=\"PRODUCTS\"]"
+  },
+  "addProductToCartButton": {
+    "type": "xpath",
+    "value": "(//android.widget.TextView[@text=\"ADD TO CART\"])[1]"
+  },
+  "cartButton": {
+    "type": "xpath",
+    "value": "//android.view.ViewGroup[@content-desc=\"test-Cart\"]/android.view.ViewGroup/android.widget.ImageView"
+  },
+  "continueShoppingButton": {
+    "type": "xpath",
+    "value": "//android.widget.TextView[@text=\"CONTINUE SHOPPING\"]"
+  },
+  "termsOfService": {
+    "type": "xpath",
+    "value": "//android.widget.TextView[@text=\"Terms of Service | Privacy Policy\"]"
+  }
+}

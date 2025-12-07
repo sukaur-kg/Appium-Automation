@@ -1,6 +1,5 @@
 package driver;
 
-import base.AppData;
 import base.ConfigReader;
 import base.Utils;
 import io.appium.java_client.AppiumDriver;
@@ -25,7 +24,6 @@ public class AppFactory {
         String serverUrl = "http://127.0.0.1:" + port + "/";
 
         if (platform.equalsIgnoreCase("android")) {
-
             UiAutomator2Options options = new UiAutomator2Options();
             options.setAutomationName(ConfigReader.get("android.automationName"))
                     .setDeviceName(ConfigReader.get("android.deviceName"))
@@ -49,39 +47,37 @@ public class AppFactory {
             return driver;
         }
 
-        else if(platform.equalsIgnoreCase("bs-android")) {
-
-            MutableCapabilities caps = new MutableCapabilities();
-
-            caps.setCapability("platformName", "android");
-            caps.setCapability("deviceName", "Google Pixel 7");
-            caps.setCapability("os_version", "13.0");
-            caps.setCapability("app", "bs://abcd1234efgh5678"); // from upload
-            caps.setCapability("browserstack.user", ConfigReader.get("bs.username"));
-            caps.setCapability("browserstack.key", ConfigReader.get("bs.accesskey"));
-
-            URL url = new URL("http://hub.browserstack.com/wd/hub");
-
-            driver = new AndroidDriver(url, caps);
-            return driver;
-        }
-        else if(platform.equalsIgnoreCase("bs-ios")) {
-
-            MutableCapabilities caps = new MutableCapabilities();
-            caps.setCapability("platformName", "ios");
-            caps.setCapability("deviceName", "iPhone 14");
-            caps.setCapability("os_version", "16");
-            caps.setCapability("app", "bs://abcd1234efgh5678");
-            caps.setCapability("browserstack.user", ConfigReader.get("bs.username"));
-            caps.setCapability("browserstack.key", ConfigReader.get("bs.accesskey"));
-
-            URL url = new URL("http://hub.browserstack.com/wd/hub");
-
-            driver = new IOSDriver(url, caps);
-            return driver;
-        }
-
-
+//        else if(platform.equalsIgnoreCase("bs-android")) {
+//
+//            MutableCapabilities caps = new MutableCapabilities();
+//
+//            caps.setCapability("platformName", "android");
+//            caps.setCapability("deviceName", "Google Pixel 7");
+//            caps.setCapability("os_version", "13.0");
+//            caps.setCapability("app", "bs://abcd1234efgh5678"); // from upload
+//            caps.setCapability("browserstack.user", ConfigReader.get("bs.username"));
+//            caps.setCapability("browserstack.key", ConfigReader.get("bs.accesskey"));
+//
+//            URL url = new URL("http://hub.browserstack.com/wd/hub");
+//
+//            driver = new AndroidDriver(url, caps);
+//            return driver;
+//        }
+//        else if(platform.equalsIgnoreCase("bs-ios")) {
+//
+//            MutableCapabilities caps = new MutableCapabilities();
+//            caps.setCapability("platformName", "ios");
+//            caps.setCapability("deviceName", "iPhone 14");
+//            caps.setCapability("os_version", "16");
+//            caps.setCapability("app", "bs://abcd1234efgh5678");
+//            caps.setCapability("browserstack.user", ConfigReader.get("bs.username"));
+//            caps.setCapability("browserstack.key", ConfigReader.get("bs.accesskey"));
+//
+//            URL url = new URL("http://hub.browserstack.com/wd/hub");
+//
+//            driver = new IOSDriver(url, caps);
+//            return driver;
+//        }
 
         throw new RuntimeException("Invalid platform: " + platform);
     }

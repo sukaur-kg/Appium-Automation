@@ -1,56 +1,41 @@
 package pages;
 
 import base.Utils;
-import driver.AppDriver;
-import io.appium.java_client.AppiumBy;
-import io.appium.java_client.android.AndroidDriver;
-import io.appium.java_client.ios.IOSDriver;
+import com.fasterxml.jackson.databind.JsonNode;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
-public class ProductPage extends BasePage{
+public class ProductPage extends BasePage {
 
     By product;
     By addProductToCartButton;
-
     By termsOfService;
 
     private WebDriver driver;
 
     public ProductPage(WebDriver driver) {
         this.driver = driver;
+        JsonNode locators;
 
-        if (driver instanceof AndroidDriver) {
-            product = AppiumBy.xpath("///android.widget.TextView[@text=\"PRODUCTS\"]");
+        if (driver instanceof io.appium.java_client.android.AndroidDriver) {
+            locators = Utils.load("locators/android_locators.json");
+        } else {
+            locators = Utils.load("locators/ios_locators.json");
         }
-        else if (driver instanceof IOSDriver) {
-            product=AppiumBy.xpath("//XCUIElementTypeStaticText[@name=\"PRODUCTS\"]");
-            addProductToCartButton = AppiumBy.xpath("(//XCUIElementTypeOther[@name=\"test-ADD TO CART\"])[1]");
-            termsOfService = AppiumBy.accessibilityId(("Terms of Service | Privacy Policy"));
-        }
+
+        product = Utils.getLocator(locators, "product");
+        addProductToCartButton = Utils.getLocator(locators, "addProductToCartButton");
     }
 
+    public void waitForProductText() {
+        waitForEl(product).isDisplayed();
+        Assert.assertTrue(getText(product).equalsIgnoreCase("PRODUCTS"), "Products page is not displayed");
+    }
 
-        public void waitForProductText() {
-             waitForEl(product).isDisplayed();
-             Assert.assertTrue(getText(product).equalsIgnoreCase("PRODUCTS"),"Products page is not displayed");
-        }
-
-    public void addProductToCart(){
+    public void addProduct() throws InterruptedException {
+        Thread.sleep(5000);
+        waitForEl(addProductToCartButton).isDisplayed();
         click(addProductToCartButton);
     }
-
-
-    }
-
-
-  /*  readme
-    properties file
-            locators spec
-                    parallel
-browserstack
-                            ci/cd pipeline
-        repiorting tooutlook
-                javadocs
-*/
+}

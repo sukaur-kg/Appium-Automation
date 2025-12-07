@@ -1,43 +1,42 @@
 package pages;
 
-import driver.AppDriver;
-import io.appium.java_client.AppiumBy;
-import io.appium.java_client.android.AndroidDriver;
-import io.appium.java_client.ios.IOSDriver;
+import base.Utils;
+import com.fasterxml.jackson.databind.JsonNode;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.iOSXCUITFindBy;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-public class CartPage extends BasePage{
+public class CartPage extends BasePage {
 
     By cartButton;
     By continueShoppingButton;
 
-    @AndroidFindBy(accessibility = "menu item log in")
-    @iOSXCUITFindBy(accessibility = "menu item log in")
-    public WebElement menuLogin;
+    private WebDriver driver;
 
- private WebDriver driver;
     public CartPage(WebDriver driver) {
+
         this.driver = driver;
+        JsonNode locators;
 
-        if (driver instanceof AndroidDriver) {
+        if (driver instanceof io.appium.java_client.android.AndroidDriver) {
+            locators = Utils.load("locators/android_locators.json");
+        } else {
+            locators = Utils.load("locators/ios_locators.json");
+        }
 
-        }
-        else if (driver instanceof IOSDriver) {
-            cartButton = AppiumBy.xpath("(//XCUIElementTypeOther[@name=\"1\"])[4]");
-            continueShoppingButton = AppiumBy.accessibilityId("test-CONTINUE SHOPPING");
-        }
+        cartButton = Utils.getLocator(locators, "cartButton");
+        continueShoppingButton = Utils.getLocator(locators, "continueShoppingButton");
     }
 
     public void clickOnCartButton() {
         click(cartButton);
-        }
-
-        public void clickOnContinueShoppingButton () {
-            click(continueShoppingButton);
-        }
-
     }
+
+    public void clickOnContinueShoppingButton() throws InterruptedException {
+        Thread.sleep(5000);
+        waitForEl(continueShoppingButton).isDisplayed();
+        click(continueShoppingButton);
+    }
+}

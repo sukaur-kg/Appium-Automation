@@ -2,7 +2,6 @@ package tests;
 
 import base.BaseTest;
 import driver.AppDriver;
-import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -17,9 +16,9 @@ import java.net.MalformedURLException;
 @Listeners(ExtentListener.class)
 public class LoginTest extends BaseTest {
 
-   LoginPage loginPage;
-  ProductPage productPage;
-   CartPage cartPage;
+    LoginPage loginPage;
+    ProductPage productPage;
+    CartPage cartPage;
 
     @BeforeMethod(alwaysRun = true)
     public void pageSetup() {
@@ -32,15 +31,15 @@ public class LoginTest extends BaseTest {
     @Test
     public void loginTest() throws MalformedURLException {
         loginPage.loginToApp();
-//        productPage.waitForProductText();
+        productPage.waitForProductText();
     }
 
-//    @Test
-//        public void addProductToCart() {
-//        productPage.addProductToCart();
-//        cartPage.clickOnCartButton();
-//        cartPage.clickOnContinueShoppingButton();
-//    }
+    @Test(dependsOnMethods = "loginTest")
+        public void addProductToCart() throws InterruptedException {
+        productPage.addProduct();
+        cartPage.clickOnCartButton();
+        cartPage.clickOnContinueShoppingButton();
+    }
 //
 //    @Test
 //    public void navigateToTermsAndConditions() {

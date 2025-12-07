@@ -1,0 +1,33 @@
+{
+  "userName": {
+    "type": "xpath",
+    "value": "//XCUIElementTypeOther[@name=\"test-standard_user\"]"
+  },
+  "loginButton": {
+    "type": "accessibilityId",
+    "value": "test-LOGIN"
+  },
+  "cartButton": {
+    "type": "xpath",
+    "value": "(//XCUIElementTypeOther[@name=\"1\"])[4]"
+  },
+  "continueShoppingButton": {
+    "type": "accessibilityId",
+    "value": "test-CONTINUE SHOPPING"
+  },
+  "product": {
+    "type": "xpath",
+    "value": "//XCUIElementTypeStaticText[@name=\"PRODUCTS\"]"
+  },
+  "addProductToCartButton": {
+    "type": "xpath",
+    "value": "//XCUIElementTypeOther[@name=\"test-ADD TO CART\"])[1]"
+  },
+  "termsOfService": {
+    "type": "accessibilityId",
+    "value": "Terms of Service | Privacy Policy"
+  }
+}
+
+
+

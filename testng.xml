@@ -15,13 +15,4 @@
             <class name="tests.LoginTest"/>
         </classes>
     </test>
-    <test name="BS Android Test">
-        <parameter name="platform" value="bs-android"/>
-        <parameter name="port" value="0"/>
-        <classes>
-            <class name="tests.LoginTest"/>
-        </classes>
-    </test>
-
-
 </suite>

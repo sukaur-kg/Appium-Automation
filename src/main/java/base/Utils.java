@@ -1,8 +1,11 @@
 package base;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import driver.AppDriver;
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.ios.IOSDriver;
@@ -17,11 +20,9 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.Duration;
-import java.util.Arrays;
-import java.util.Base64;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class Utils {
@@ -272,4 +273,45 @@ public class Utils {
     public static Logger getLogger(Class<?> clazz) {
         return LogManager.getLogger(clazz);
     }
+
+//    public static Map<String, String> load(String fileName) {
+//        try {
+//            ObjectMapper mapper = new ObjectMapper();
+//            return mapper.readValue(
+//                    new File("src/test/resources/locators/" + fileName),
+//                    Map.class
+//            );
+//        } catch (Exception e) {
+//            throw new RuntimeException("Failed to load locators: " + fileName, e);
+//        }
+//    }
+
+    public static JsonNode load(String fileName) {
+        try {
+            InputStream stream = Utils.class.getClassLoader()
+                    .getResourceAsStream( fileName);
+
+            ObjectMapper mapper = new ObjectMapper();
+            return mapper.readTree(stream);
+        }
+        catch (Exception e) {
+            throw new RuntimeException("Error reading locator file: " + fileName, e);
+        }
+    }
+    public static By getLocator(JsonNode node, String key) {
+        String type = node.get(key).get("type").asText();
+        String value = node.get(key).get("value").asText();
+
+        switch (type) {
+            case "xpath":
+                return AppiumBy.xpath(value);
+            case "accessibilityId":
+                return AppiumBy.accessibilityId(value);
+            case "id":
+                return By.id(value);
+            default:
+                throw new RuntimeException("Invalid locator type: " + type);
+        }
+    }
+
 }
