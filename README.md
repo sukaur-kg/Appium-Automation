@@ -50,12 +50,14 @@ Ensure the following are installed:
 ---
 
 ## Future Roadmap
-- Parallel execution on multiple devices
-- Allure reporting integration
-- Dockerized environment for Appium
-- Cloud execution (BrowserStack / SauceLabs)
-- Support for API + DB validations
-- Page Factory + Fluent wait model
+- Containerize Appium and emulator infrastructure using Docker.
+- Run tests on cloud device providers (BrowserStack / SauceLabs).
+- Integrate performance monitoring for CPU, memory, battery & network usage.
+- Add mobile app security scanning with OWASP MASVS & MobSF.
+- Provide advanced reporting with execution trends and dashboards. 
+- Add AI-based self-healing locators to reduce flaky tests. 
+- Integrate code quality and vulnerability checks via SonarQube.
+- Automate API & database validations as part of end-to-end flows
 
 ---
 
