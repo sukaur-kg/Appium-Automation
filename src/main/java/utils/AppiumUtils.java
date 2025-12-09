@@ -1,4 +1,4 @@
-package base;
+package utils;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.google.common.collect.ImmutableList;
@@ -25,7 +25,8 @@ import java.time.Duration;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class Utils {
+public class AppiumUtils {
+
     static double SCROLL_RATIO = 0.5;
     static Duration SCROLL_DUR = Duration.ofMillis(500);
 
@@ -33,31 +34,38 @@ public class Utils {
         String prevPageSource = "";
         Set<WebElement> items = new HashSet<WebElement>();
 
-        if(AppDriver.getCurrentDriver() instanceof AndroidDriver){
+        if (AppDriver.getCurrentDriver() instanceof AndroidDriver) {
             while (!isEndOfPage(prevPageSource)) {
                 prevPageSource = AppDriver.getCurrentDriver().getPageSource();
                 for (WebElement el : AppDriver.getCurrentDriver().findElements(listItems)) {
                     items.add(el);
                 }
-                scroll(ScrollDirection.DOWN, Utils.SCROLL_RATIO);
+                scroll(ScrollDirection.DOWN, AppiumUtils.SCROLL_RATIO);
                 Thread.sleep(1000);
             }
-            Utils.scrollToTop();
-        }else if(AppDriver.getCurrentDriver() instanceof IOSDriver){
+            AppiumUtils.scrollToTop();
+        } else if (AppDriver.getCurrentDriver() instanceof IOSDriver) {
             items = AppDriver.getCurrentDriver().findElements(listItems).stream().collect(Collectors.toSet());
         }
         return items;
     }
 
+
+    /*
+    Method for scrolling the page to the top
+     */
     public static void scrollToTop() throws InterruptedException {
         String prevPageSource = "";
         while (!isEndOfPage(prevPageSource)) {
             prevPageSource = AppDriver.getCurrentDriver().getPageSource();
-            scroll(ScrollDirection.UP, Utils.SCROLL_RATIO);
+            scroll(ScrollDirection.UP, AppiumUtils.SCROLL_RATIO);
             Thread.sleep(100);
         }
     }
 
+    /*
+     Method for scrolling the page to the bottom
+     */
     public static void scrollToBottom() throws InterruptedException {
         String prevPageSource = "";
         while (!isEndOfPage(prevPageSource)) {
@@ -67,6 +75,9 @@ public class Utils {
         }
     }
 
+    /*
+   Method for scrolling to a particular element
+   */
     public static void scrollTo(WebElement el) throws InterruptedException {
         String prevPageSource = "";
         while (!el.isDisplayed()) {
@@ -76,7 +87,11 @@ public class Utils {
         }
     }
 
-    public static void scrollNclick(By listItems, String attrName, String text) throws InterruptedException {
+
+    /*
+    Method for scrolling to a particular element and click
+     */
+    public static void scrollAndClick(By listItems, String attrName, String text) throws InterruptedException {
         String prevPageSource = "";
         boolean flag = false;
 
@@ -93,7 +108,7 @@ public class Utils {
             if (flag)
                 break; //come out of the while loop
             else {
-                scroll(ScrollDirection.DOWN, Utils.SCROLL_RATIO);
+                scroll(ScrollDirection.DOWN, AppiumUtils.SCROLL_RATIO);
                 Thread.sleep(1000);
             }
 
@@ -101,7 +116,7 @@ public class Utils {
 
     }
 
-    public static void scrollNclick(By byEl) {
+    public static void scrollAndClick(By byEl) {
         String prevPageSource = "";
         boolean flag = false;
 
@@ -111,7 +126,7 @@ public class Utils {
             try {
                 AppDriver.getCurrentDriver().findElement(byEl).click();
             } catch (org.openqa.selenium.NoSuchElementException e) {
-                scroll(ScrollDirection.DOWN, Utils.SCROLL_RATIO);
+                scroll(ScrollDirection.DOWN, AppiumUtils.SCROLL_RATIO);
             }
         }
 
@@ -135,8 +150,6 @@ public class Utils {
         Point midPoint = new Point((int) (size.width * 0.5), (int) (size.height * 0.5));
         int bottom = midPoint.y + (int) (midPoint.y * scrollRatio);
         int top = midPoint.y - (int) (midPoint.y * scrollRatio);
-        //Point Start = new Point(midPoint.x, bottom );
-        //Point End = new Point(midPoint.x, top );
         int left = midPoint.x - (int) (midPoint.x * scrollRatio);
         int right = midPoint.x + (int) (midPoint.x * scrollRatio);
 
@@ -151,18 +164,12 @@ public class Utils {
         }
     }
 
-    protected static void swipe(Point start, Point end, Duration duration) {
+    public static void swipe(Point start, Point end, Duration duration) {
 
         PointerInput input = new PointerInput(PointerInput.Kind.TOUCH, "finger1");
         Sequence swipe = new Sequence(input, 0);
         swipe.addAction(input.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), start.x, start.y));
         swipe.addAction(input.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
-        /*if (isAndroid) {
-            duration = duration.dividedBy(ANDROID_SCROLL_DIVISOR);
-        } else {
-            swipe.addAction(new Pause(input, duration));
-            duration = Duration.ZERO;
-        }*/
         swipe.addAction(input.createPointerMove(duration, PointerInput.Origin.viewport(), end.x, end.y));
         swipe.addAction(input.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
         ((AppiumDriver) AppDriver.getCurrentDriver()).perform(ImmutableList.of(swipe));
@@ -217,19 +224,19 @@ public class Utils {
         swipe(pSource, pDest, SCROLL_DUR);
     }
 
-    public static void captureScreenShotOf(WebElement el, String fileName){
+    public static void captureScreenShotOf(WebElement el, String fileName) {
         File newImg = el.getScreenshotAs(OutputType.FILE);
-        try{
-            FileUtils.copyFile(newImg, new File("./screenshot/"+fileName+".jpg"));
-        }catch(Exception e){
+        try {
+            FileUtils.copyFile(newImg, new File("./screenshot/" + fileName + ".jpg"));
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    public static void captureFullPageShot(String fileName){
+    public static void captureFullPageShot(String fileName) {
         File newImg = ((FirefoxDriver) AppDriver.getCurrentDriver()).getFullPageScreenshotAs(OutputType.FILE);
         try {
-            FileUtils.copyFile(newImg, new File("./screenshot/"+ fileName+ ".jpg"));
+            FileUtils.copyFile(newImg, new File("./screenshot/" + fileName + ".jpg"));
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -238,7 +245,7 @@ public class Utils {
     public static String getScreenshot(String imagename) throws IOException, IOException {
         TakesScreenshot ts = (TakesScreenshot) AppDriver.getCurrentDriver();
         File f = ts.getScreenshotAs(OutputType.FILE);
-        String filePath = "./screenshot/"+imagename+".jpg";
+        String filePath = "./screenshot/" + imagename + ".jpg";
         FileUtils.copyFile(f, new File(filePath));
         return filePath;
     }
@@ -246,7 +253,7 @@ public class Utils {
     public static String convertImg_Base64(String screenshotPath) throws IOException {
         byte[] file = FileUtils.readFileToByteArray(new File(screenshotPath));
         String base64Img = Base64.getEncoder().encodeToString(file);
-        return  base64Img;
+        return base64Img;
     }
 
     public static void tap(int x, int y) {
@@ -270,34 +277,23 @@ public class Utils {
             return null;
         }
     }
+
     public static Logger getLogger(Class<?> clazz) {
         return LogManager.getLogger(clazz);
     }
 
-//    public static Map<String, String> load(String fileName) {
-//        try {
-//            ObjectMapper mapper = new ObjectMapper();
-//            return mapper.readValue(
-//                    new File("src/test/resources/locators/" + fileName),
-//                    Map.class
-//            );
-//        } catch (Exception e) {
-//            throw new RuntimeException("Failed to load locators: " + fileName, e);
-//        }
-//    }
-
     public static JsonNode load(String fileName) {
         try {
-            InputStream stream = Utils.class.getClassLoader()
-                    .getResourceAsStream( fileName);
+            InputStream stream = AppiumUtils.class.getClassLoader()
+                    .getResourceAsStream(fileName);
 
             ObjectMapper mapper = new ObjectMapper();
             return mapper.readTree(stream);
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             throw new RuntimeException("Error reading locator file: " + fileName, e);
         }
     }
+
     public static By getLocator(JsonNode node, String key) {
         String type = node.get(key).get("type").asText();
         String value = node.get(key).get("value").asText();
@@ -313,5 +309,4 @@ public class Utils {
                 throw new RuntimeException("Invalid locator type: " + type);
         }
     }
-
 }

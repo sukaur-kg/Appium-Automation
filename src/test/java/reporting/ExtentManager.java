@@ -2,6 +2,9 @@ package reporting;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 
+/*
+Creates the ExtentReports instance and configures how the HTML report looks.
+ */
 public class ExtentManager{
 
     private static ExtentReports extent;

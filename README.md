@@ -62,4 +62,4 @@ Ensure the following are installed:
 ---
 
 Author- Supreet Kaur
-Mobile Test Automation Engineer
+QA Architect

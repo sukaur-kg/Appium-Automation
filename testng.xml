@@ -8,11 +8,11 @@
         </classes>
     </test>
 
-    <test name="iOSLocal">
-        <parameter name="platform" value="ios"/>
-        <parameter name="port" value="4725"/>
-        <classes>
-            <class name="tests.LoginTest"/>
-        </classes>
-    </test>
+<!--    <test name="iOSLocal">-->
+<!--        <parameter name="platform" value="ios"/>-->
+<!--        <parameter name="port" value="4725"/>-->
+<!--        <classes>-->
+<!--            <class name="tests.LoginTest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
 </suite>

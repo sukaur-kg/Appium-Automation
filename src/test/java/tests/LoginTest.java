@@ -1,6 +1,7 @@
 package tests;
 
 import base.BaseTest;
+import utils.AppiumUtils;
 import driver.AppDriver;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.BeforeMethod;
@@ -29,7 +30,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
-    public void loginTest() throws MalformedURLException {
+    public void loginTest() throws MalformedURLException, InterruptedException {
         loginPage.loginToApp();
         productPage.waitForProductText();
     }
@@ -40,8 +41,9 @@ public class LoginTest extends BaseTest {
         cartPage.clickOnCartButton();
         cartPage.clickOnContinueShoppingButton();
     }
-//
-//    @Test
-//    public void navigateToTermsAndConditions() {
-//    }
+
+    @Test
+    public void scrollToTermsAndConditions() throws InterruptedException {
+        AppiumUtils.scrollToBottom();
+    }
 }

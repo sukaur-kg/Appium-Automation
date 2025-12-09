@@ -368,3 +368,155 @@ Session ID: e8039916-af67-47f8-8562-9a260b1915df
 2025-12-07 13:30:57 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //XCUIElementTypeOther[@name="test-ADD TO CART"])[1] (tried for 30 second(s) with 500 milliseconds interval)
 2025-12-07 13:30:58 INFO  [AppiumServer] - Appium server stopped
 2025-12-07 13:30:58 INFO  [ExtentListener] - Test execution finished
+2025-12-08 23:59:55 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-08 23:59:55 INFO  [AppiumServer] - true
+2025-12-09 00:00:02 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-09 00:00:02 INFO  [AppDriver] - Driver has been set
+2025-12-09 00:00:02 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 00:00:10 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-09 00:00:13 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 00:00:13 INFO  [ExtentListener] - Test execution finished
+2025-12-09 00:05:35 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 00:05:35 INFO  [AppiumServer] - true
+2025-12-09 00:05:40 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-09 00:05:40 INFO  [AppDriver] - Driver has been set
+2025-12-09 00:05:40 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 00:05:43 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-09 00:05:44 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 00:05:44 INFO  [ExtentListener] - Test execution finished
+2025-12-09 00:06:30 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 00:06:30 INFO  [ExtentListener] - Test execution finished
+2025-12-09 00:06:42 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 00:06:42 INFO  [AppiumServer] - true
+2025-12-09 00:06:47 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-09 00:06:47 INFO  [AppDriver] - Driver has been set
+2025-12-09 00:06:47 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 00:06:50 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-09 00:06:50 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 00:06:50 INFO  [ExtentListener] - Test execution finished
+2025-12-09 00:34:59 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 00:34:59 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 00:34:59 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 00:34:59 INFO  [ExtentListener] - Test execution finished
+2025-12-09 00:35:31 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 00:35:31 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 00:35:31 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 00:35:31 INFO  [ExtentListener] - Test execution finished
+2025-12-09 01:17:56 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 01:17:56 INFO  [AppiumServer] - true
+2025-12-09 01:18:03 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-09 01:18:03 INFO  [AppDriver] - Driver has been set
+2025-12-09 01:18:03 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 01:18:06 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-09 01:18:06 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 01:18:11 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-09 01:18:11 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 01:18:22 INFO  [ExtentListener] - Test Passed: addProductToCart
+2025-12-09 01:18:23 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 01:18:23 INFO  [ExtentListener] - Test execution finished
+2025-12-09 01:21:37 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 01:21:37 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 01:21:37 INFO  [AppiumServer] - true
+2025-12-09 01:21:37 INFO  [AppiumServer] - true
+2025-12-09 01:21:43 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-09 01:21:43 INFO  [AppDriver] - Driver has been set
+2025-12-09 01:21:43 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 01:21:45 INFO  [AppFactory] - iOS Driver started → http://127.0.0.1:4725/
+2025-12-09 01:21:45 INFO  [AppDriver] - Driver has been set
+2025-12-09 01:21:45 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 01:21:47 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-09 01:21:47 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 01:21:52 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-09 01:21:52 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 01:22:03 INFO  [ExtentListener] - Test Passed: addProductToCart
+2025-12-09 01:22:04 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 01:22:04 INFO  [ExtentListener] - Test execution finished
+2025-12-09 01:22:04 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.WebDriverException: An unknown server-side error occurred while processing the command. Original error: Could not proxy command to the remote server. Original error: socket hang up
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.1', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [7f09413d-cced-46cf-b85d-03aac0963aac, findElement {using=xpath, value=//XCUIElementTypeStaticText[@name="PRODUCTS"]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2025-12-09 01:22:05 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 01:22:20 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-09 01:22:20 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 01:22:22 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 01:22:22 INFO  [ExtentListener] - Test execution finished
+2025-12-09 01:23:20 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 01:23:20 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 01:23:20 INFO  [AppiumServer] - true
+2025-12-09 01:23:20 INFO  [AppiumServer] - true
+2025-12-09 01:23:24 INFO  [AppFactory] - iOS Driver started → http://127.0.0.1:4725/
+2025-12-09 01:23:24 INFO  [AppDriver] - Driver has been set
+2025-12-09 01:23:24 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 01:23:25 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-09 01:23:25 INFO  [AppDriver] - Driver has been set
+2025-12-09 01:23:25 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 01:23:26 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-09 01:23:26 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 01:23:43 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-09 01:23:43 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 01:23:59 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //android.widget.TextView[@text="PRODUCTS"] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-09 01:23:59 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 01:24:05 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-09 01:24:05 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 01:24:06 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 01:24:06 INFO  [ExtentListener] - Test execution finished
+2025-12-09 01:24:18 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //XCUIElementTypeOther[@name="test-ADD TO CART"])[1] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-09 01:24:20 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 01:24:20 INFO  [ExtentListener] - Test execution finished
+2025-12-09 01:51:49 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 01:51:49 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 01:51:49 INFO  [AppiumServer] - true
+2025-12-09 01:51:49 INFO  [AppiumServer] - true
+2025-12-09 01:51:54 INFO  [AppFactory] - iOS Driver started → http://127.0.0.1:4725/
+2025-12-09 01:51:54 INFO  [AppDriver] - Driver has been set
+2025-12-09 01:51:54 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 01:51:55 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-09 01:51:55 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 01:51:55 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-09 01:51:55 INFO  [AppDriver] - Driver has been set
+2025-12-09 01:51:55 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 01:52:12 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-09 01:52:12 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 01:52:30 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //android.widget.TextView[@text="PRODUCTS"] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-09 01:52:30 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 01:52:35 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-09 01:52:35 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 01:52:36 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 01:52:36 INFO  [ExtentListener] - Test execution finished
+2025-12-09 01:52:48 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //XCUIElementTypeOther[@name="test-ADD TO CART"])[1] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-09 01:52:49 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 01:52:49 INFO  [ExtentListener] - Test execution finished
+2025-12-09 02:03:29 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 02:03:29 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 02:03:29 INFO  [AppiumServer] - true
+2025-12-09 02:03:29 INFO  [AppiumServer] - true
+2025-12-09 02:03:34 INFO  [AppFactory] - iOS Driver started → http://127.0.0.1:4725/
+2025-12-09 02:03:34 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 02:03:36 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-09 02:03:36 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 02:03:36 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-09 02:03:36 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 02:03:52 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-09 02:03:52 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 02:04:09 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //android.widget.TextView[@text="PRODUCTS"] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-09 02:04:09 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 02:04:14 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-09 02:04:14 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 02:04:14 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 02:04:14 INFO  [ExtentListener] - Test execution finished
+2025-12-09 02:04:28 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //XCUIElementTypeOther[@name="test-ADD TO CART"])[1] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-09 02:04:29 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 02:04:29 INFO  [ExtentListener] - Test execution finished
+2025-12-09 02:07:08 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 02:07:08 INFO  [AppiumServer] - true
+2025-12-09 02:07:14 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-09 02:07:14 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 02:07:16 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-09 02:07:16 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 02:07:22 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-09 02:07:22 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 02:07:33 INFO  [ExtentListener] - Test Passed: addProductToCart
+2025-12-09 02:07:33 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 02:07:33 INFO  [ExtentListener] - Test execution finished

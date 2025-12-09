@@ -1,11 +1,12 @@
 package pages;
 
-import base.Utils;
+import utils.WebUtils;
+import utils.AppiumUtils;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class LoginPage extends BasePage {
+public class LoginPage extends WebUtils {
 
     By userName;
     By loginButton;
@@ -16,15 +17,18 @@ public class LoginPage extends BasePage {
         JsonNode locators;
 
         if (driver instanceof io.appium.java_client.android.AndroidDriver) {
-            locators = Utils.load("locators/android_locators.json");
+            locators = AppiumUtils.load("locators/android_locators.json");
         } else {
-            locators = Utils.load("locators/ios_locators.json");
+            locators = AppiumUtils.load("locators/ios_locators.json");
         }
 
-        userName = Utils.getLocator(locators, "userName");
-        loginButton = Utils.getLocator(locators, "loginButton");
+        userName = AppiumUtils.getLocator(locators, "userName");
+        loginButton = AppiumUtils.getLocator(locators, "loginButton");
     }
 
+    /*
+    Login to the application
+     */
     public void loginToApp() {
         click(userName);
         click(loginButton);

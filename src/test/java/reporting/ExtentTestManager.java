@@ -2,6 +2,9 @@ package reporting;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 
+/*
+Creates and returns individual test logs for reporting, supports parallel execution.
+ */
 public class ExtentTestManager {
 
         private static ThreadLocal<ExtentTest> test = new ThreadLocal<>();

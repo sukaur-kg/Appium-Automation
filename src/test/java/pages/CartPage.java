@@ -1,14 +1,13 @@
 package pages;
 
-import base.Utils;
+import utils.WebUtils;
+import utils.AppiumUtils;
 import com.fasterxml.jackson.databind.JsonNode;
-import io.appium.java_client.pagefactory.AndroidFindBy;
-import io.appium.java_client.pagefactory.iOSXCUITFindBy;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import static utils.WaitUtils.waitForElement;
 
-public class CartPage extends BasePage {
+public class CartPage extends WebUtils {
 
     By cartButton;
     By continueShoppingButton;
@@ -21,22 +20,28 @@ public class CartPage extends BasePage {
         JsonNode locators;
 
         if (driver instanceof io.appium.java_client.android.AndroidDriver) {
-            locators = Utils.load("locators/android_locators.json");
+            locators = AppiumUtils.load("locators/android_locators.json");
         } else {
-            locators = Utils.load("locators/ios_locators.json");
+            locators = AppiumUtils.load("locators/ios_locators.json");
         }
 
-        cartButton = Utils.getLocator(locators, "cartButton");
-        continueShoppingButton = Utils.getLocator(locators, "continueShoppingButton");
+        cartButton = AppiumUtils.getLocator(locators, "cartButton");
+        continueShoppingButton = AppiumUtils.getLocator(locators, "continueShoppingButton");
     }
 
+    /*
+    Method to click on the cart button
+     */
     public void clickOnCartButton() {
         click(cartButton);
     }
 
+    /*
+    Method to click on Continue Shopping Button
+     */
     public void clickOnContinueShoppingButton() throws InterruptedException {
         Thread.sleep(5000);
-        waitForEl(continueShoppingButton).isDisplayed();
+        waitForElement(continueShoppingButton).isDisplayed();
         click(continueShoppingButton);
     }
 }
