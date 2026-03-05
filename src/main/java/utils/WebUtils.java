@@ -43,9 +43,9 @@ public class WebUtils {
     public static String getText(By byLocator) {
         String str = "";
         if (AppDriver.getCurrentDriver() instanceof AndroidDriver) {
-            str = getEl(byLocator).getText();
+            str = getAttribute(byLocator, "text");
         } else if (AppDriver.getCurrentDriver() instanceof IOSDriver) {
-            str = getAttribute(byLocator, "value");
+            str = getAttribute(byLocator, "label");
         }
         return str;
     }

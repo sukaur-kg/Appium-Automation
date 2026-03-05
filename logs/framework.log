@@ -520,3 +520,435 @@ Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPack
 2025-12-09 02:07:33 INFO  [ExtentListener] - Test Passed: addProductToCart
 2025-12-09 02:07:33 INFO  [AppiumServer] - Appium server stopped
 2025-12-09 02:07:33 INFO  [ExtentListener] - Test execution finished
+2025-12-09 12:34:08 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 12:34:08 INFO  [AppiumServer] - true
+2025-12-09 12:34:15 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-09 12:34:15 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 12:34:19 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-09 12:34:19 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 12:34:24 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-09 12:34:24 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 12:34:35 INFO  [ExtentListener] - Test Passed: addProductToCart
+2025-12-09 12:34:36 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 12:34:36 INFO  [ExtentListener] - Test execution finished
+2025-12-09 12:35:16 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 12:35:16 INFO  [AppiumServer] - http://127.0.0.1:4723/
+2025-12-09 12:35:16 INFO  [AppiumServer] - true
+2025-12-09 12:35:16 INFO  [AppiumServer] - true
+2025-12-09 12:35:21 INFO  [AppFactory] - iOS Driver started → http://127.0.0.1:4725/
+2025-12-09 12:35:21 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-09 12:35:21 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 12:35:21 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-09 12:35:23 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-09 12:35:23 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 12:35:40 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-09 12:35:40 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 12:35:55 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //android.widget.TextView[@text="PRODUCTS"] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-09 12:35:55 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-09 12:36:00 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-09 12:36:01 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-09 12:36:01 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 12:36:01 INFO  [ExtentListener] - Test execution finished
+2025-12-09 12:36:16 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //XCUIElementTypeOther[@name="test-ADD TO CART"])[1] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-09 12:36:17 INFO  [AppiumServer] - Appium server stopped
+2025-12-09 12:36:17 INFO  [ExtentListener] - Test execution finished
+2025-12-14 15:30:05 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 15:30:05 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 15:30:05 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 15:30:05 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 15:30:05 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 15:30:05 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 15:30:05 INFO  [ExtentListener] - Test execution finished
+2025-12-14 15:30:05 INFO  [ExtentListener] - Test execution finished
+2025-12-14 15:40:21 INFO  [AppiumServer] - http://0.0.0.0:4725/
+2025-12-14 15:40:21 INFO  [AppiumServer] - http://0.0.0.0:4725/
+2025-12-14 15:40:21 INFO  [AppiumServer] - true
+2025-12-14 15:40:21 INFO  [AppiumServer] - true
+2025-12-14 15:40:21 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 15:40:21 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 15:40:21 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 15:40:21 INFO  [AppiumServer] - Appium server stopped
+2025-12-14 15:40:22 INFO  [ExtentListener] - Test execution finished
+2025-12-14 15:40:26 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-14 15:40:26 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 15:40:29 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-14 15:40:29 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 15:40:34 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-14 15:40:34 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 15:40:46 INFO  [ExtentListener] - Test Passed: addProductToCart
+2025-12-14 15:40:46 INFO  [AppiumServer] - Appium server stopped
+2025-12-14 15:40:46 INFO  [ExtentListener] - Test execution finished
+2025-12-14 15:41:30 INFO  [AppiumServer] - http://0.0.0.0:4725/
+2025-12-14 15:41:30 INFO  [AppiumServer] - http://0.0.0.0:4725/
+2025-12-14 15:41:30 INFO  [AppiumServer] - true
+2025-12-14 15:41:30 INFO  [AppiumServer] - true
+2025-12-14 15:41:35 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-14 15:41:35 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 15:41:38 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-14 15:41:38 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 15:41:43 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-14 15:41:43 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 15:41:55 INFO  [ExtentListener] - Test Passed: addProductToCart
+2025-12-14 15:41:55 INFO  [AppiumServer] - Appium server stopped
+2025-12-14 15:41:56 INFO  [ExtentListener] - Test execution finished
+2025-12-14 15:42:38 INFO  [AppFactory] - iOS Driver started → http://127.0.0.1:4725/
+2025-12-14 15:42:38 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 15:42:39 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.1', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, findElement {using=xpath, value=//XCUIElementTypeStaticText[@name="PRODUCTS"]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2025-12-14 15:42:40 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 15:42:55 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-14 15:42:55 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 15:42:56 INFO  [AppiumServer] - Appium server stopped
+2025-12-14 15:42:56 INFO  [ExtentListener] - Test execution finished
+2025-12-14 15:51:17 INFO  [AppiumServer] - http://0.0.0.0:4723/
+2025-12-14 15:51:17 INFO  [AppiumServer] - http://0.0.0.0:4725/
+2025-12-14 15:51:17 INFO  [AppiumServer] - true
+2025-12-14 15:51:17 INFO  [AppiumServer] - true
+2025-12-14 15:51:22 INFO  [AppFactory] - iOS Driver started → http://127.0.0.1:4725/
+2025-12-14 15:51:22 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 15:51:22 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-14 15:51:22 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 15:51:24 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-14 15:51:24 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 15:51:40 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-14 15:51:40 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 15:51:55 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //android.widget.TextView[@text="PRODUCTS"] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-14 15:51:55 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 15:52:00 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-14 15:52:00 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 15:52:01 INFO  [ExtentListener] - Test execution finished
+2025-12-14 15:52:16 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //XCUIElementTypeOther[@name="test-ADD TO CART"])[1] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-14 15:52:17 INFO  [ExtentListener] - Test execution finished
+2025-12-14 19:33:32 INFO  [AppiumServer] - http://0.0.0.0:4725/
+2025-12-14 19:33:32 INFO  [AppiumServer] - http://0.0.0.0:4723/
+2025-12-14 19:33:32 INFO  [AppiumServer] - true
+2025-12-14 19:33:32 INFO  [AppiumServer] - true
+2025-12-14 19:33:37 INFO  [AppFactory] - iOS Driver started → http://127.0.0.1:4725/
+2025-12-14 19:33:37 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 19:33:38 INFO  [AppFactory] - Android Driver started → http://127.0.0.1:4723/
+2025-12-14 19:33:38 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 19:33:39 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-14 19:33:39 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 19:33:56 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-14 19:33:56 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 19:34:10 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //android.widget.TextView[@text="PRODUCTS"] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-14 19:34:11 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 19:34:16 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-14 19:34:16 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 19:34:16 INFO  [ExtentListener] - Test execution finished
+2025-12-14 19:34:31 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //XCUIElementTypeOther[@name="test-ADD TO CART"])[1] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-14 19:34:32 INFO  [ExtentListener] - Test execution finished
+2025-12-14 20:33:40 INFO  [AppiumServer] - Appium Server started on port 4723
+2025-12-14 20:33:40 INFO  [AppiumServer] - Appium Server started on port 4725
+2025-12-14 20:33:45 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 20:33:46 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 20:33:47 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-14 20:33:47 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 20:34:04 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-14 20:34:04 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 20:34:19 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //android.widget.TextView[@text="PRODUCTS"] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-14 20:34:19 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 20:34:24 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-14 20:34:24 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 20:34:25 INFO  [ExtentListener] - Test execution finished
+2025-12-14 20:34:40 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //XCUIElementTypeOther[@name="test-ADD TO CART"])[1] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-14 20:34:41 INFO  [ExtentListener] - Test execution finished
+2025-12-14 20:39:04 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 20:39:05 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-14 20:39:06 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-14 20:39:06 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 20:39:23 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-14 20:39:23 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 20:39:37 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //android.widget.TextView[@text="PRODUCTS"] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-14 20:39:38 INFO  [ExtentListener] - Test Started: scrollToTermsAndConditions
+2025-12-14 20:39:43 INFO  [ExtentListener] - Test Passed: scrollToTermsAndConditions
+2025-12-14 20:39:43 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-14 20:39:43 INFO  [ExtentListener] - Test execution finished
+2025-12-14 20:39:59 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //XCUIElementTypeOther[@name="test-ADD TO CART"])[1] (tried for 30 second(s) with 500 milliseconds interval)
+2025-12-14 20:40:00 INFO  [ExtentListener] - Test execution finished
+2025-12-16 19:16:40 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-16 19:16:43 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-16 19:16:49 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-16 19:16:55 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.1', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, findElement {using=xpath, value=(//android.widget.TextView[@text="ADD TO CART"])[1]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2025-12-16 19:16:55 INFO  [ExtentListener] - Test execution finished
+2025-12-16 19:19:27 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-16 19:19:30 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-16 19:19:34 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-16 19:19:34 ERROR [ExtentListener] - Test Failed: java.lang.NullPointerException
+2025-12-16 19:19:35 INFO  [ExtentListener] - Test execution finished
+2025-12-16 19:20:31 INFO  [ExtentListener] - Test Started: loginTest
+2025-12-16 19:20:33 INFO  [ExtentListener] - Test Passed: loginTest
+2025-12-16 19:20:37 INFO  [ExtentListener] - Test Started: addProductToCart
+2025-12-16 19:20:37 ERROR [ExtentListener] - Test Failed: java.lang.NullPointerException
+2025-12-16 19:20:38 INFO  [ExtentListener] - Test execution finished
+2026-02-19 12:48:33 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 12:48:36 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 12:48:44 INFO  [ExtentListener] - Test Started: addProductToCart
+2026-02-19 12:48:49 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, findElement {using=xpath, value=(//android.widget.TextView[@text="ADD TO CART"])[1]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2026-02-19 12:48:52 INFO  [ExtentListener] - Test execution finished
+2026-02-19 12:50:15 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 12:50:15 INFO  [ExtentListener] - Test execution finished
+2026-02-19 13:48:25 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 13:48:28 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 13:48:35 INFO  [ExtentListener] - Test Started: addProductToCart
+2026-02-19 13:48:40 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, findElement {using=xpath, value=(//android.widget.TextView[@text="ADD TO CART"])[1]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID, systemPort: 5723}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:systemPort: 5723, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2026-02-19 13:48:41 INFO  [ExtentListener] - Test execution finished
+2026-02-19 13:48:55 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 13:48:55 INFO  [ExtentListener] - Test execution finished
+2026-02-19 13:49:42 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 13:49:45 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 13:49:51 INFO  [ExtentListener] - Test Started: addProductToCart
+2026-02-19 13:49:57 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, findElement {using=xpath, value=(//android.widget.TextView[@text="ADD TO CART"])[1]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID, systemPort: 5723}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:systemPort: 5723, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2026-02-19 13:49:57 INFO  [ExtentListener] - Test execution finished
+2026-02-19 13:50:12 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 13:50:12 INFO  [ExtentListener] - Test execution finished
+2026-02-19 13:52:01 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 13:52:02 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [e7a4dcb7-34e9-4434-8694-dd154f8ca308, findElement {using=xpath, value=//android.widget.TextView[@text='standard_user']}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID, systemPort: 5723}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:systemPort: 5723, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+Session ID: e7a4dcb7-34e9-4434-8694-dd154f8ca308
+2026-02-19 13:52:12 INFO  [ExtentListener] - Test Started: addProductToCart
+2026-02-19 13:52:48 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: (//android.widget.TextView[@text="ADD TO CART"])[1] (tried for 30 second(s) with 500 milliseconds interval)
+2026-02-19 13:52:50 INFO  [ExtentListener] - Test execution finished
+2026-02-19 13:52:56 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 13:52:56 INFO  [ExtentListener] - Test execution finished
+2026-02-19 13:53:43 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 13:53:43 INFO  [ExtentListener] - Test execution finished
+2026-02-19 13:53:44 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 13:53:47 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 13:53:52 INFO  [ExtentListener] - Test Started: addProductToCart
+2026-02-19 13:53:58 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, findElement {using=xpath, value=(//android.widget.TextView[@text="ADD TO CART"])[1]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID, systemPort: 5723}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:systemPort: 5723, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2026-02-19 13:53:58 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:48:24 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 14:48:27 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 14:48:38 INFO  [ExtentListener] - Test Started: addProductToCart
+2026-02-19 14:48:43 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, findElement {using=xpath, value=(//android.widget.TextView[@text="ADD TO CART"])[1]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID, systemPort: 5723}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:systemPort: 5723, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2026-02-19 14:48:44 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:49:05 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 14:49:05 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:52:31 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 14:52:34 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 14:52:38 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 14:52:39 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:52:39 INFO  [ExtentListener] - Test Started: addProductToCart
+2026-02-19 14:52:44 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, findElement {using=xpath, value=(//android.widget.TextView[@text="ADD TO CART"])[1]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID, systemPort: 5723}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:systemPort: 5723, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2026-02-19 14:52:45 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:54:21 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 14:54:23 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 14:54:28 INFO  [ExtentListener] - Test Started: addProductToCart
+2026-02-19 14:54:34 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, findElement {using=xpath, value=(//android.widget.TextView[@text="ADD TO CART"])[1]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID, systemPort: 5723}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:systemPort: 5723, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2026-02-19 14:54:34 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:54:44 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 14:54:45 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, findElement {using=xpath, value=//XCUIElementTypeStaticText[@name="PRODUCTS"]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID, systemPort: 5723}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:systemPort: 5723, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2026-02-19 14:54:47 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:55:44 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 14:55:44 INFO  [ExtentListener] - Test Started: addProductToCart
+2026-02-19 14:55:47 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 14:55:49 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, findElement {using=xpath, value=//XCUIElementTypeOther[@name="test-ADD TO CART"])[1]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID, systemPort: 5723}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:systemPort: 5723, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2026-02-19 14:55:50 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:55:52 INFO  [ExtentListener] - Test Started: addProductToCart
+2026-02-19 14:55:57 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, findElement {using=xpath, value=(//android.widget.TextView[@text="ADD TO CART"])[1]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID, systemPort: 5723}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:systemPort: 5723, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2026-02-19 14:55:57 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:56:50 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 14:56:51 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 14:56:53 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 14:56:53 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: A session is either terminated or not started
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.ios.IOSDriver
+Command: [3cf55516-83f2-436d-a623-6ac7ee2056d5, findElement {using=xpath, value=//android.widget.TextView[@text="PRODUCTS"]}]
+Capabilities {appium:automationName: XCUITest, appium:bundleId: com.saucelabs.SwagLabsMobil..., appium:databaseEnabled: false, appium:deviceName: iPhone Air, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: false, appium:platformVersion: 26.0, appium:takesScreenshot: true, appium:udid: 7E2BA1AF-DFF1-42F9-83A6-ABF..., appium:webStorageEnabled: false, platformName: IOS}
+Session ID: 3cf55516-83f2-436d-a623-6ac7ee2056d5
+2026-02-19 14:56:54 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:56:54 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:57:12 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 14:57:13 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 14:57:15 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 14:57:15 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: A session is either terminated or not started
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.ios.IOSDriver
+Command: [49b9fcf8-4342-4ca0-8ae8-d5bbd58e33f0, findElement {using=xpath, value=//android.widget.TextView[@text="PRODUCTS"]}]
+Capabilities {appium:automationName: XCUITest, appium:bundleId: com.saucelabs.SwagLabsMobil..., appium:databaseEnabled: false, appium:deviceName: iPhone Air, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: false, appium:platformVersion: 26.0, appium:takesScreenshot: true, appium:udid: 7E2BA1AF-DFF1-42F9-83A6-ABF..., appium:webStorageEnabled: false, platformName: IOS}
+Session ID: 49b9fcf8-4342-4ca0-8ae8-d5bbd58e33f0
+2026-02-19 14:57:16 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:57:16 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:57:38 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 14:57:39 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 14:57:39 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 14:57:40 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 14:57:41 INFO  [ExtentListener] - Test execution finished
+2026-02-19 14:57:41 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:04:56 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:04:56 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:05:00 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:05:17 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:05:18 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:05:20 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 15:05:20 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:05:20 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, findElement {using=xpath, value=//XCUIElementTypeStaticText[@name="PRODUCTS"]}]
+Capabilities {appium:appActivity: com.swaglabsmobileapp.Splas..., appium:appPackage: com.swaglabsmobileapp, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.swaglabsmobileapp.Splas..., appPackage: com.swaglabsmobileapp, automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID, systemPort: 5723}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:systemPort: 5723, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+2026-02-19 15:05:22 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:16:07 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:16:07 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:16:09 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 15:16:10 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: A session is either terminated or not started
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.ios.IOSDriver
+Command: [44ba5e2b-7be8-4df3-b7e2-ac0420f30e38, findElement {using=xpath, value=//android.widget.TextView[@text="PRODUCTS"]}]
+Capabilities {appium:automationName: XCUITest, appium:bundleId: com.saucelabs.SwagLabsMobil..., appium:databaseEnabled: false, appium:deviceName: iPhone Air, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: false, appium:platformVersion: 26.0, appium:takesScreenshot: true, appium:udid: 7E2BA1AF-DFF1-42F9-83A6-ABF..., appium:webStorageEnabled: false, platformName: IOS}
+Session ID: 44ba5e2b-7be8-4df3-b7e2-ac0420f30e38
+2026-02-19 15:16:10 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:16:11 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:21:03 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:21:34 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:21:35 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: A session is either terminated or not started
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.ios.IOSDriver
+Command: [3caf5fa6-cac6-4a1f-a76c-fdc7b6052f2b, findElement {using=xpath, value=//android.widget.TextView[@text="PRODUCTS"]}]
+Capabilities {appium:automationName: XCUITest, appium:bundleId: com.saucelabs.SwagLabsMobil..., appium:databaseEnabled: false, appium:deviceName: iPhone Air, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: false, appium:platformVersion: 26.0, appium:takesScreenshot: true, appium:udid: 7E2BA1AF-DFF1-42F9-83A6-ABF..., appium:webStorageEnabled: false, platformName: IOS}
+Session ID: 3caf5fa6-cac6-4a1f-a76c-fdc7b6052f2b
+2026-02-19 15:21:36 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:21:36 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:22:55 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:22:56 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:26:44 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:26:46 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.WebDriverException: An unknown server-side error occurred while processing the command. Original error: The attribute 'text' is unknown. Valid attribute names are: (
+    UID,
+    accessibilityContainer,
+    accessible,
+    enabled,
+    focused,
+    frame,
+    hittable,
+    index,
+    label,
+    name,
+    rect,
+    selected,
+    type,
+    value,
+    visible,
+    wdAccessibilityContainer,
+    wdAccessible,
+    wdEnabled,
+    wdFocused,
+    wdFrame,
+    wdHittable,
+    wdIndex,
+    wdLabel,
+    wdName,
+    wdRect,
+    wdSelected,
+    wdType,
+    wdUID,
+    wdValue,
+    wdVisible
+)
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.ios.IOSDriver
+Command: [a6ec0357-2eec-40e7-8e4f-4b64e6234a87, getElementAttribute {id=5E000000-0000-0000-3ECE-000000000000, name=text}]
+Capabilities {appium:automationName: XCUITest, appium:bundleId: com.saucelabs.SwagLabsMobil..., appium:databaseEnabled: false, appium:deviceName: iPhone Air, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: false, appium:platformVersion: 26.0, appium:takesScreenshot: true, appium:udid: 7E2BA1AF-DFF1-42F9-83A6-ABF..., appium:webStorageEnabled: false, platformName: IOS}
+Element: [[IOSDriver:  on IOS (a6ec0357-2eec-40e7-8e4f-4b64e6234a87)] -> xpath: //XCUIElementTypeStaticText[@name="PRODUCTS"]]
+Session ID: a6ec0357-2eec-40e7-8e4f-4b64e6234a87
+2026-02-19 15:26:47 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:28:07 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:28:10 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 15:28:11 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:30:40 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:30:40 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:30:42 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 15:30:43 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: A session is either terminated or not started
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.ios.IOSDriver
+Command: [0193c9ef-241b-416a-b5b4-d513fce327b3, findElement {using=xpath, value=//android.widget.TextView[@text="PRODUCTS"]}]
+Capabilities {appium:automationName: XCUITest, appium:bundleId: com.saucelabs.SwagLabsMobil..., appium:databaseEnabled: false, appium:deviceName: iPhone Air, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: false, appium:platformVersion: 26.0, appium:takesScreenshot: true, appium:udid: 7E2BA1AF-DFF1-42F9-83A6-ABF..., appium:webStorageEnabled: false, platformName: IOS}
+Session ID: 0193c9ef-241b-416a-b5b4-d513fce327b3
+2026-02-19 15:30:43 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:30:44 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:32:02 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:32:05 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 15:32:05 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:32:27 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:32:27 INFO  [ExtentListener] - Test Started: loginTest
+2026-02-19 15:32:29 INFO  [ExtentListener] - Test Passed: loginTest
+2026-02-19 15:32:30 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchSessionException: A session is either terminated or not started
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.ios.IOSDriver
+Command: [be353277-e637-48fe-9eb8-ec3743f3197c, findElement {using=xpath, value=//android.widget.TextView[@text="PRODUCTS"]}]
+Capabilities {appium:automationName: XCUITest, appium:bundleId: com.saucelabs.SwagLabsMobil..., appium:databaseEnabled: false, appium:deviceName: iPhone Air, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: false, appium:platformVersion: 26.0, appium:takesScreenshot: true, appium:udid: 7E2BA1AF-DFF1-42F9-83A6-ABF..., appium:webStorageEnabled: false, platformName: IOS}
+Session ID: be353277-e637-48fe-9eb8-ec3743f3197c
+2026-02-19 15:32:30 INFO  [ExtentListener] - Test execution finished
+2026-02-19 15:32:31 INFO  [ExtentListener] - Test execution finished

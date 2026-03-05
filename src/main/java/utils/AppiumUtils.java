@@ -233,14 +233,14 @@ public class AppiumUtils {
         }
     }
 
-    public static void captureFullPageShot(String fileName) {
-        File newImg = ((FirefoxDriver) AppDriver.getCurrentDriver()).getFullPageScreenshotAs(OutputType.FILE);
-        try {
-            FileUtils.copyFile(newImg, new File("./screenshot/" + fileName + ".jpg"));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+//    public static void captureFullPageShot(String fileName) {
+//        File newImg = ((FirefoxDriver) AppDriver.getCurrentDriver()).getFullPageScreenshotAs(OutputType.FILE);
+//        try {
+//            FileUtils.copyFile(newImg, new File("./screenshot/" + fileName + ".jpg"));
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//    }
 
     public static String getScreenshot(String imagename) throws IOException, IOException {
         TakesScreenshot ts = (TakesScreenshot) AppDriver.getCurrentDriver();
