@@ -2,6 +2,7 @@ package tests;
 
 import base.BaseTest;
 import driver.AppDriver;
+import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -21,7 +22,7 @@ public class LoginTest extends BaseTest {
 
     @BeforeMethod(alwaysRun = true)
     public void pageSetup() {
-        WebDriver driver = AppDriver.getCurrentDriver();
+        AppiumDriver driver = AppDriver.getCurrentDriver();
         loginPage = new LoginPage(driver);
         productPage = new ProductPage(driver);
         cartPage = new CartPage(driver);

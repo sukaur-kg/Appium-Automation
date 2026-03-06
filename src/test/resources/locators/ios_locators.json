@@ -21,7 +21,7 @@
   },
   "addProductToCartButton": {
     "type": "xpath",
-    "value": "//XCUIElementTypeOther[@name=\"test-ADD TO CART\"])[1]"
+    "value": "(//XCUIElementTypeOther[@name=\"test-ADD TO CART\"])[1]"
   },
   "termsOfService": {
     "type": "accessibilityId",

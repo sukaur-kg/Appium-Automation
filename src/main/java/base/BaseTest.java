@@ -12,7 +12,7 @@ public class BaseTest {
 
  //   AppiumServer appiumServer = new AppiumServer();
 
-    @BeforeClass(alwaysRun = true)
+    @BeforeMethod(alwaysRun = true)
     @Parameters({"platform","deviceName","port"})
     public void setup(String platform,String deviceName,String port) throws Exception {
        AppiumServer server = new AppiumServer(port); // Not static
@@ -28,19 +28,22 @@ public class BaseTest {
                         " PORT=" + port);
     }
 
+
+
     @AfterMethod(alwaysRun = true)
-    public void captureScreenshotIfFailed(ITestResult result) throws IOException {
+    public void tearDown(ITestResult result) throws IOException {
+
         if (result.getStatus() == ITestResult.FAILURE) {
             AppiumUtils.getScreenshot(result.getMethod().getMethodName());
         }
-    }
 
-    @AfterClass(alwaysRun = true)
-    public void tearDown() {
-        if (AppDriver.getCurrentDriver()!= null) {
+        if (AppDriver.getCurrentDriver() != null) {
             AppDriver.getCurrentDriver().quit();
         }
-        AppDriver.getAppiumServer().stop();
+
+        if (AppDriver.getAppiumServer() != null) {
+            AppDriver.getAppiumServer().stop();
+        }
     }
 
 }

@@ -10,13 +10,18 @@ import java.time.Duration;
 import static utils.WebUtils.getEl;
 
 public class WaitUtils {
-    static WebDriverWait wait = new WebDriverWait(AppDriver.getCurrentDriver(), Duration.ofSeconds(30));
+
+    private static WebDriverWait getWait() {
+        return new WebDriverWait(
+                AppDriver.getCurrentDriver(),
+                Duration.ofSeconds(30));
+    }
 
     /*
     Wait for a particular element to be located
      */
     public static WebElement waitForElement(By byLocator) {
-        return wait.until(ExpectedConditions.presenceOfElementLocated(byLocator));
+        return getWait().until(ExpectedConditions.presenceOfElementLocated(byLocator));
     }
 
     /*
