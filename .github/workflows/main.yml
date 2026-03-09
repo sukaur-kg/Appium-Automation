@@ -27,8 +27,9 @@ jobs:
 
       - name: Install Appium
         run: |
-          npm install -g appium
-          appium driver install uiautomator2
+          npm install -g appium@2
+          appium driver install uiautomator2@2.34.1
+          appium driver list
 
       - name: Build Project
         run: mvn clean install -DskipTests
