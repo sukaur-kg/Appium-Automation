@@ -18,15 +18,26 @@ public class AppiumServer {
 
     public void start() {
         System.out.println("Starting Appium on port: " + port);
+//        AppiumServiceBuilder builder = new AppiumServiceBuilder()
+//                .withAppiumJS(new File(ConfigReader.get("appium.js.path")))
+//                .usingDriverExecutable(new File(ConfigReader.get("node.executable.path")))
+//                .usingPort(Integer.parseInt(port))
+//                .withLogFile(new File("Appium_" + port + ".log"))
+//                .withArgument(GeneralServerFlag.LOG_LEVEL,
+//                        ConfigReader.get("server.loglevel"))
+//                .withTimeout(Duration.ofSeconds(
+//                        Integer.parseInt(ConfigReader.get("server.timeout")))).withArgument(GeneralServerFlag.SESSION_OVERRIDE)
+//                .withArgument(GeneralServerFlag.ALLOW_INSECURE,
+//                        ConfigReader.get("server.allow_insecure"));
+
+
         AppiumServiceBuilder builder = new AppiumServiceBuilder()
-                .withAppiumJS(new File(ConfigReader.get("appium.js.path")))
-                .usingDriverExecutable(new File(ConfigReader.get("node.executable.path")))
-                .usingPort(Integer.parseInt(port))
-                .withLogFile(new File("Appium_" + port + ".log"))
+                .usingAnyFreePort()   // CI friendly
                 .withArgument(GeneralServerFlag.LOG_LEVEL,
                         ConfigReader.get("server.loglevel"))
                 .withTimeout(Duration.ofSeconds(
-                        Integer.parseInt(ConfigReader.get("server.timeout")))).withArgument(GeneralServerFlag.SESSION_OVERRIDE)
+                        Integer.parseInt(ConfigReader.get("server.timeout"))))
+                .withArgument(GeneralServerFlag.SESSION_OVERRIDE)
                 .withArgument(GeneralServerFlag.ALLOW_INSECURE,
                         ConfigReader.get("server.allow_insecure"));
 

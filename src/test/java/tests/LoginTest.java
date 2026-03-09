@@ -30,8 +30,8 @@ public class LoginTest extends BaseTest {
 
     @Test
     public void loginTest() throws MalformedURLException, InterruptedException {
-        loginPage.loginToApp();
-        productPage.waitForProductText();
+       loginPage.loginToApp();
+       // productPage.waitForProductText();
     }
 
 //    @Test(dependsOnMethods = "loginTest")

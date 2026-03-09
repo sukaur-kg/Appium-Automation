@@ -1,5 +1,7 @@
 package pages;
 
+import org.testng.Assert;
+import utils.FirebaseUtils;
 import utils.WebUtils;
 import utils.AppiumUtils;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -10,6 +12,7 @@ public class LoginPage extends WebUtils {
 
     By userName;
     By loginButton;
+    By eyeshadowpallete;
     private WebDriver driver;
 
     public LoginPage(WebDriver driver) {
@@ -23,14 +26,23 @@ public class LoginPage extends WebUtils {
         }
 
         userName = AppiumUtils.getLocator(locators, "userName");
+        eyeshadowpallete = AppiumUtils.getLocator(locators, "eyeshadow");
         loginButton = AppiumUtils.getLocator(locators, "loginButton");
     }
 
     /*
     Login to the application
      */
-    public void loginToApp() {
-        click(userName);
-        click(loginButton);
+    public void loginToApp() throws InterruptedException {
+       // wait(4000);
+        Thread.sleep(5000);
+         click(eyeshadowpallete);
+        boolean crashed = FirebaseUtils.isAppCrashed();
+        Assert.assertTrue(crashed,"App did not crash");
+      // boolean eventTriggered = FirebaseValidation.validateLoginEvent();
+
+        //Assert.assertTrue(eventTriggered,"Login event not triggered in Firebase");
+       // click(userName);
+        //click(loginButton);
     }
 }

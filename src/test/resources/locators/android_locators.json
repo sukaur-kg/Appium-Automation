@@ -3,6 +3,10 @@
     "type": "xpath",
     "value": "//android.widget.TextView[@text='standard_user']"
   },
+  "eyeshadow": {
+    "type": "xpath",
+    "value": "(//android.view.View[@content-desc=\"Image\"])[2]"
+  },
   "loginButton": {
     "type": "accessibilityId",
     "value": "test-LOGIN"

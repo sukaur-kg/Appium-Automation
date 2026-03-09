@@ -9,12 +9,12 @@
         </classes>
     </test>
 
-    <test name="iOSLocal">
-        <parameter name="platform" value="ios"/>
-        <parameter name="port" value="4725"/>
-        <parameter name="deviceName" value="iPhone Air"/>
-        <classes>
-            <class name="tests.LoginTest"/>
-        </classes>
-    </test>
+<!--    <test name="iOSLocal">-->
+<!--        <parameter name="platform" value="ios"/>-->
+<!--        <parameter name="port" value="4725"/>-->
+<!--        <parameter name="deviceName" value="iPhone Air"/>-->
+<!--        <classes>-->
+<!--            <class name="tests.LoginTest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
 </suite>

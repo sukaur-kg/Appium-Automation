@@ -6,11 +6,17 @@ import io.appium.java_client.AppiumDriver;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
 import utils.AppiumUtils;
+import utils.FirebaseUtils;
+
 import java.io.IOException;
 
 public class BaseTest {
 
- //   AppiumServer appiumServer = new AppiumServer();
+
+    @BeforeSuite
+    public void setUpSuite() {
+        FirebaseUtils.initFirebase();
+    }
 
     @BeforeMethod(alwaysRun = true)
     @Parameters({"platform","deviceName","port"})

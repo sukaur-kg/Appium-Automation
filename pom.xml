@@ -83,6 +83,12 @@
             <version>1.53.2</version>
         </dependency>
 
+        <dependency>
+            <groupId>com.google.firebase</groupId>
+            <artifactId>firebase-admin</artifactId>
+            <version>9.2.0</version>
+        </dependency>
+
 
 
         <!--        &lt;!&ndash; https://mvnrepository.com/artifact/com.browserstack/browserstack-java-sdk &ndash;&gt;-->
