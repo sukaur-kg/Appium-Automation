@@ -34,7 +34,7 @@ jobs:
                 api-level: 30
                 target: default
                 arch: x86_64
-                profile: Pixel_6
+                profile: Pixel
                 script: mvn clean test -DsuiteXmlFile=testng.xml
 
       - name: Install Appium Driver
