@@ -1021,3 +1021,40 @@ Session ID: fd2da8a1-40e3-4452-90c7-723b08951154
 2026-03-06 15:35:01 INFO  [ExtentListener] - Test execution finished
 2026-03-06 15:35:01 INFO  [ExtentListener] - Test Passed: loginTest
 2026-03-06 15:35:02 INFO  [ExtentListener] - Test execution finished
+2026-03-06 16:07:37 INFO  [ExtentListener] - Test Started: loginTest
+2026-03-06 16:07:38 INFO  [ExtentListener] - Test Started: loginTest
+2026-03-06 16:07:39 INFO  [ExtentListener] - Test Passed: loginTest
+2026-03-06 16:07:41 INFO  [ExtentListener] - Test execution finished
+2026-03-06 16:07:41 INFO  [ExtentListener] - Test Passed: loginTest
+2026-03-06 16:07:41 INFO  [ExtentListener] - Test execution finished
+2026-03-08 15:43:32 INFO  [ExtentListener] - Test Started: loginTest
+2026-03-08 15:43:33 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [dff20765-a62d-42e7-a30c-9502fcbe9e22, findElement {using=xpath, value=(//android.view.View[@content-desc="Image"])[2]}]
+Capabilities {appium:appActivity: com.rohanbhagat.androidtrai..., appium:appPackage: com.rohanbhagat.androidtrai..., appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.rohanbhagat.androidtrai..., appPackage: com.rohanbhagat.androidtrai..., automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID, systemPort: 5723}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:systemPort: 5723, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+Session ID: dff20765-a62d-42e7-a30c-9502fcbe9e22
+2026-03-08 15:43:38 INFO  [ExtentListener] - Test execution finished
+2026-03-08 15:44:23 INFO  [ExtentListener] - Test Started: loginTest
+2026-03-08 15:44:23 ERROR [ExtentListener] - Test Failed: java.lang.IllegalMonitorStateException
+2026-03-08 15:44:26 INFO  [ExtentListener] - Test execution finished
+2026-03-08 15:45:07 INFO  [ExtentListener] - Test Started: loginTest
+2026-03-08 15:45:07 INFO  [ExtentListener] - Test execution finished
+2026-03-08 15:45:19 INFO  [ExtentListener] - Test Started: loginTest
+2026-03-08 15:45:25 INFO  [ExtentListener] - Test Passed: loginTest
+2026-03-08 15:45:26 INFO  [ExtentListener] - Test execution finished
+2026-03-08 15:58:02 INFO  [ExtentListener] - Test Started: loginTest
+2026-03-08 15:58:07 ERROR [ExtentListener] - Test Failed: org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.3', java.version: '11.0.29'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [4c68386f-0e13-45c6-bf45-b249aa824f99, findElement {using=xpath, value=(//android.view.View[@content-desc="Image"])[2]}]
+Capabilities {appium:appActivity: com.rohanbhagat.androidtrai..., appium:appPackage: com.rohanbhagat.androidtrai..., appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: com.rohanbhagat.androidtrai..., appPackage: com.rohanbhagat.androidtrai..., automationName: UiAutomator2, deviceName: My Emulator, platformName: ANDROID, systemPort: 5723}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_arm64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2400, appium:deviceUDID: emulator-5554, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 16, appium:statBarHeight: 63, appium:systemPort: 5723, appium:takesScreenshot: true, appium:viewportRect: {height: 2337, left: 0, top: 63, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+Session ID: 4c68386f-0e13-45c6-bf45-b249aa824f99
+2026-03-08 15:58:08 INFO  [ExtentListener] - Test execution finished
+2026-03-08 15:58:28 INFO  [ExtentListener] - Test Started: loginTest
+2026-03-08 15:58:36 INFO  [ExtentListener] - Test Passed: loginTest
+2026-03-08 15:58:37 INFO  [ExtentListener] - Test execution finished
