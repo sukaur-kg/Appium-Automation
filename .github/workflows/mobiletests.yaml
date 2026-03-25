@@ -25,8 +25,11 @@ jobs:
         with:
           node-version: 18
 
-      - name: Install Appium
-        run: npm install -g appium
+      - name: Install Appium and Android Driver
+        run: |
+          npm install -g appium@2
+          appium driver install uiautomator2@2.34.1
+          appium driver list
 
       - name: Start Android Emulator
         uses: reactivecircus/android-emulator-runner@v2

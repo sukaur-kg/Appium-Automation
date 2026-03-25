@@ -24,7 +24,6 @@ public class CartPage extends WebUtils {
         } else {
             locators = AppiumUtils.load("locators/ios_locators.json");
         }
-
         cartButton = AppiumUtils.getLocator(locators, "cartButton");
         continueShoppingButton = AppiumUtils.getLocator(locators, "continueShoppingButton");
     }

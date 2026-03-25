@@ -105,8 +105,7 @@ public class AppiumUtils {
                     break;
                 }
             }
-            if (flag)
-                break; //come out of the while loop
+            if (flag) break; //come out of the while loop
             else {
                 scroll(ScrollDirection.DOWN, AppiumUtils.SCROLL_RATIO);
                 Thread.sleep(1000);
@@ -210,18 +209,47 @@ public class AppiumUtils {
         ((JavascriptExecutor) AppDriver.getCurrentDriver()).executeScript("gesture: dragAndDrop", ImmutableMap.of("sourceId", ((RemoteWebElement) source).getId(), "destinationId", ((RemoteWebElement) target).getId()));
     }
 
-    public static void Drawing(WebElement drawPanel) {
+//    public static void Drawing(WebElement drawPanel) {
+//
+//        Point location = drawPanel.getLocation();
+//        Dimension size = drawPanel.getSize();
+//
+//        Point pSource = new Point(location.x + size.getWidth() / 2, location.y + 10);
+//        Point pDest = new Point(location.x + size.getWidth() / 2, location.y + size.getHeight() - 10);
+//
+//        //The same way, try to identify the Points for horigental drawing
+//        swipe(pSource, pDest, SCROLL_DUR);
+//    }
 
-        Point location = drawPanel.getLocation();
-        Dimension size = drawPanel.getSize();
+    public static void Drawing(By drawPanel) {
 
-        Point pSource = new Point(location.x + size.getWidth() / 2
-                , location.y + 10);
-        Point pDest = new Point(location.x + size.getWidth() / 2
-                , location.y + size.getHeight() - 10);
+        AppiumDriver driver = AppDriver.getCurrentDriver();
+        WebElement element = driver.findElement(drawPanel);
 
-        //The same way, try to identify the Points for horigental drawing
-        swipe(pSource, pDest, SCROLL_DUR);
+        Point loc = element.getLocation();
+        Dimension size = element.getSize();
+
+        int startX = loc.x + 20;
+        int startY = loc.y + size.height / 2;
+
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        Sequence draw = new Sequence(finger, 1);
+
+        // Move to starting point
+        draw.addAction(finger.createPointerMove(Duration.ZERO,
+                PointerInput.Origin.viewport(), startX, startY));
+        draw.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+
+        // Create zig-zag pattern
+        int stepX = size.width / 5;
+        for (int i = 1; i <= 5; i++) {
+            int x = startX + (i * stepX);
+            int y = (i % 2 == 0) ? startY - 100 : startY + 100;
+            draw.addAction(finger.createPointerMove(Duration.ofMillis(200),
+                    PointerInput.Origin.viewport(), x, y));
+        }
+        draw.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+        driver.perform(Collections.singletonList(draw));
     }
 
     public static void captureScreenShotOf(WebElement el, String fileName) {
@@ -284,8 +312,7 @@ public class AppiumUtils {
 
     public static JsonNode load(String fileName) {
         try {
-            InputStream stream = AppiumUtils.class.getClassLoader()
-                    .getResourceAsStream(fileName);
+            InputStream stream = AppiumUtils.class.getClassLoader().getResourceAsStream(fileName);
 
             ObjectMapper mapper = new ObjectMapper();
             return mapper.readTree(stream);

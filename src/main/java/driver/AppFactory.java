@@ -20,7 +20,6 @@ public class AppFactory {
        // AppiumDriver driver;
 
         String serverUrl = "http://127.0.0.1:" + port + "/";
-
         if (platform.equalsIgnoreCase("android")) {
             UiAutomator2Options options = new UiAutomator2Options();
             options.setAutomationName(ConfigReader.get("android.automationName"))

@@ -37,12 +37,11 @@ public class FirebaseUtils {
                 .get("logcat");
 
         for (LogEntry entry : logs) {
-
-            if(entry.getMessage().contains("FATAL EXCEPTION")){
+            if (entry.getMessage().contains("FATAL EXCEPTION")) {
+                System.out.println("Application crashed");
                 return true;
             }
         }
-
         return false;
     }
 }

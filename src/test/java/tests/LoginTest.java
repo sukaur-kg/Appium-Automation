@@ -20,13 +20,12 @@ public class LoginTest extends BaseTest {
     ProductPage productPage;
     CartPage cartPage;
 
-    @BeforeMethod(alwaysRun = true)
-    public void pageSetup() {
-        AppiumDriver driver = AppDriver.getCurrentDriver();
-        loginPage = new LoginPage(driver);
-        productPage = new ProductPage(driver);
-        cartPage = new CartPage(driver);
-    }
+//    @BeforeMethod(alwaysRun = true)
+//    public void pageSetup() {
+//        AppiumDriver driver = AppDriver.getCurrentDriver();
+//        productPage = new ProductPage(driver);
+//        cartPage = new CartPage(driver);
+//    }
 
     @Test
     public void loginTest() throws MalformedURLException, InterruptedException {

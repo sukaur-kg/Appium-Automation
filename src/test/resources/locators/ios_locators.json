@@ -26,8 +26,21 @@
   "termsOfService": {
     "type": "accessibilityId",
     "value": "Terms of Service | Privacy Policy"
+  },
+  "menuButton": {
+    "type": "xpath",
+    "value": "//XCUIElementTypeOther[@name=\"test-Menu\"]"
+  },
+  "DrawingMenu":{
+    "type": "xpath",
+    "value": "//XCUIElementTypeOther[@name=\"test-DRAWING\"]"
+  },
+  "DrawingPanel":{
+    "type": "xpath",
+    "value": "//XCUIElementTypeOther[@name=\"Signature Pad demo\"]"
   }
 }
+
 
 
 

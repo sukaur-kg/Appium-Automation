@@ -5,16 +5,18 @@
         <parameter name="port" value="4723"/>
         <parameter name="deviceName" value="My Emulator"/>
         <classes>
-            <class name="tests.LoginTest"/>
+            <class name="tests.DrawingTest"/>
+            <class name="tests.CartTest"/>
         </classes>
     </test>
 
-<!--    <test name="iOSLocal">-->
-<!--        <parameter name="platform" value="ios"/>-->
-<!--        <parameter name="port" value="4725"/>-->
-<!--        <parameter name="deviceName" value="iPhone Air"/>-->
-<!--        <classes>-->
-<!--            <class name="tests.LoginTest"/>-->
-<!--        </classes>-->
-<!--    </test>-->
+    <test name="iOSLocal">
+        <parameter name="platform" value="ios"/>
+        <parameter name="port" value="4725"/>
+        <parameter name="deviceName" value="iPhone Air"/>
+        <classes>
+            <class name="tests.DrawingTest"/>
+            <class name="tests.CartTest"/>
+        </classes>
+    </test>
 </suite>

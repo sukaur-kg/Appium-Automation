@@ -12,7 +12,6 @@ public class ProductPage extends WebUtils {
 
     By product;
     By addProductToCartButton;
-
     private WebDriver driver;
 
     public ProductPage(WebDriver driver) {
@@ -24,7 +23,6 @@ public class ProductPage extends WebUtils {
         } else {
             locators = AppiumUtils.load("locators/ios_locators.json");
         }
-
         product = AppiumUtils.getLocator(locators, "product");
         addProductToCartButton = AppiumUtils.getLocator(locators, "addProductToCartButton");
     }

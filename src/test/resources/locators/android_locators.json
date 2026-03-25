@@ -30,5 +30,17 @@
   "termsOfService": {
     "type": "xpath",
     "value": "//android.widget.TextView[@text=\"Terms of Service | Privacy Policy\"]"
-  }
+  },
+  "menuButton": {
+    "type": "xpath",
+    "value": "//android.view.ViewGroup[@content-desc=\"test-Menu\"]/android.view.ViewGroup/android.widget.ImageView"
+  },
+  "DrawingMenu":{
+  "type": "xpath",
+  "value": "//android.view.ViewGroup[@content-desc=\"test-DRAWING\"]"
+},
+  "DrawingPanel":{
+  "type": "xpath",
+  "value": "//android.webkit.WebView"
+}
 }
