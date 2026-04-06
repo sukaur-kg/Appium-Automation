@@ -1,32 +1,26 @@
 package utils;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import driver.AppDriver;
-import io.appium.java_client.AppiumBy;
+import driver.DriverManager;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.ios.IOSDriver;
-import org.apache.commons.io.FileUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.*;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.interactions.PointerInput;
 import org.openqa.selenium.interactions.Sequence;
 import org.openqa.selenium.remote.RemoteWebElement;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
 import java.time.Duration;
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.stream.Collectors;
 
-public class AppiumUtils {
-
+public class GestureUtils {
     static double SCROLL_RATIO = 0.5;
     static Duration SCROLL_DUR = Duration.ofMillis(500);
 
@@ -34,18 +28,18 @@ public class AppiumUtils {
         String prevPageSource = "";
         Set<WebElement> items = new HashSet<WebElement>();
 
-        if (AppDriver.getCurrentDriver() instanceof AndroidDriver) {
+        if (DriverManager.getDriver() instanceof AndroidDriver) {
             while (!isEndOfPage(prevPageSource)) {
-                prevPageSource = AppDriver.getCurrentDriver().getPageSource();
-                for (WebElement el : AppDriver.getCurrentDriver().findElements(listItems)) {
+                prevPageSource = DriverManager.getDriver().getPageSource();
+                for (WebElement el : DriverManager.getDriver().findElements(listItems)) {
                     items.add(el);
                 }
-                scroll(ScrollDirection.DOWN, AppiumUtils.SCROLL_RATIO);
+                scroll(GestureUtils.ScrollDirection.DOWN, GestureUtils.SCROLL_RATIO);
                 Thread.sleep(1000);
             }
-            AppiumUtils.scrollToTop();
-        } else if (AppDriver.getCurrentDriver() instanceof IOSDriver) {
-            items = AppDriver.getCurrentDriver().findElements(listItems).stream().collect(Collectors.toSet());
+            GestureUtils.scrollToTop();
+        } else if (DriverManager.getDriver() instanceof IOSDriver) {
+            items = DriverManager.getDriver().findElements(listItems).stream().collect(Collectors.toSet());
         }
         return items;
     }
@@ -57,8 +51,8 @@ public class AppiumUtils {
     public static void scrollToTop() throws InterruptedException {
         String prevPageSource = "";
         while (!isEndOfPage(prevPageSource)) {
-            prevPageSource = AppDriver.getCurrentDriver().getPageSource();
-            scroll(ScrollDirection.UP, AppiumUtils.SCROLL_RATIO);
+            prevPageSource = DriverManager.getDriver().getPageSource();
+            scroll(GestureUtils.ScrollDirection.UP, GestureUtils.SCROLL_RATIO);
             Thread.sleep(100);
         }
     }
@@ -69,7 +63,7 @@ public class AppiumUtils {
     public static void scrollToBottom() throws InterruptedException {
         String prevPageSource = "";
         while (!isEndOfPage(prevPageSource)) {
-            prevPageSource = AppDriver.getCurrentDriver().getPageSource();
+            prevPageSource = DriverManager.getDriver().getPageSource();
             scroll(ScrollDirection.DOWN, 0.4);
             Thread.sleep(100);
         }
@@ -81,12 +75,21 @@ public class AppiumUtils {
     public static void scrollTo(WebElement el) throws InterruptedException {
         String prevPageSource = "";
         while (!el.isDisplayed()) {
-            //prevPageSource = AppDriver.getCurrentDriver().getPageSource();
+            //prevPageSource = AppDriver.getDriver().getPageSource();
             scroll(ScrollDirection.DOWN, 0.2);
             Thread.sleep(100);
         }
     }
 
+    public static void scrollTo(By el) throws InterruptedException {
+        WebElement element = DriverManager.getDriver().findElement(el);
+        String prevPageSource = "";
+        while (!element.isDisplayed()) {
+            //prevPageSource = AppDriver.getDriver().getPageSource();
+            scroll(ScrollDirection.DOWN, 0.2);
+            Thread.sleep(100);
+        }
+    }
 
     /*
     Method for scrolling to a particular element and click
@@ -96,9 +99,9 @@ public class AppiumUtils {
         boolean flag = false;
 
         while (!isEndOfPage(prevPageSource)) {
-            prevPageSource = AppDriver.getCurrentDriver().getPageSource();
+            prevPageSource = DriverManager.getDriver().getPageSource();
 
-            for (WebElement el : AppDriver.getCurrentDriver().findElements(listItems)) {
+            for (WebElement el : DriverManager.getDriver().findElements(listItems)) {
                 if (el.getAttribute(attrName).equalsIgnoreCase(text)) {
                     el.click();
                     flag = true; //come out of the for loop
@@ -107,7 +110,7 @@ public class AppiumUtils {
             }
             if (flag) break; //come out of the while loop
             else {
-                scroll(ScrollDirection.DOWN, AppiumUtils.SCROLL_RATIO);
+                scroll(ScrollDirection.DOWN, SCROLL_RATIO);
                 Thread.sleep(1000);
             }
 
@@ -120,19 +123,19 @@ public class AppiumUtils {
         boolean flag = false;
 
         while (!isEndOfPage(prevPageSource)) {
-            prevPageSource = AppDriver.getCurrentDriver().getPageSource();
+            prevPageSource = DriverManager.getDriver().getPageSource();
 
             try {
-                AppDriver.getCurrentDriver().findElement(byEl).click();
+                DriverManager.getDriver().findElement(byEl).click();
             } catch (org.openqa.selenium.NoSuchElementException e) {
-                scroll(ScrollDirection.DOWN, AppiumUtils.SCROLL_RATIO);
+                scroll(ScrollDirection.DOWN, SCROLL_RATIO);
             }
         }
 
     }
 
     public static boolean isEndOfPage(String pageSource) {
-        return pageSource.equals(AppDriver.getCurrentDriver().getPageSource());
+        return pageSource.equals(DriverManager.getDriver().getPageSource());
     }
 
     public enum ScrollDirection {
@@ -144,7 +147,7 @@ public class AppiumUtils {
         if (scrollRatio < 0 || scrollRatio > 1) {
             throw new Error("Scroll distance must be between 0 and 1");
         }
-        Dimension size = AppDriver.getCurrentDriver().manage().window().getSize();
+        Dimension size = DriverManager.getDriver().manage().window().getSize();
         System.out.println(size);
         Point midPoint = new Point((int) (size.width * 0.5), (int) (size.height * 0.5));
         int bottom = midPoint.y + (int) (midPoint.y * scrollRatio);
@@ -152,11 +155,11 @@ public class AppiumUtils {
         int left = midPoint.x - (int) (midPoint.x * scrollRatio);
         int right = midPoint.x + (int) (midPoint.x * scrollRatio);
 
-        if (dir == ScrollDirection.UP) {
+        if (dir == GestureUtils.ScrollDirection.UP) {
             swipe(new Point(midPoint.x, top), new Point(midPoint.x, bottom), SCROLL_DUR);
-        } else if (dir == ScrollDirection.DOWN) {
+        } else if (dir == GestureUtils.ScrollDirection.DOWN) {
             swipe(new Point(midPoint.x, bottom), new Point(midPoint.x, top), SCROLL_DUR);
-        } else if (dir == ScrollDirection.LEFT) {
+        } else if (dir == GestureUtils.ScrollDirection.LEFT) {
             swipe(new Point(left, midPoint.y), new Point(right, midPoint.y), SCROLL_DUR);
         } else {
             swipe(new Point(right, midPoint.y), new Point(left, midPoint.y), SCROLL_DUR);
@@ -171,7 +174,7 @@ public class AppiumUtils {
         swipe.addAction(input.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
         swipe.addAction(input.createPointerMove(duration, PointerInput.Origin.viewport(), end.x, end.y));
         swipe.addAction(input.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
-        ((AppiumDriver) AppDriver.getCurrentDriver()).perform(ImmutableList.of(swipe));
+        ((AppiumDriver) DriverManager.getDriver()).perform(ImmutableList.of(swipe));
     }
 
     public static void longPress(WebElement el) {
@@ -182,15 +185,15 @@ public class AppiumUtils {
         swipe.addAction(input.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
         swipe.addAction(input.createPointerMove(Duration.ofSeconds(1), PointerInput.Origin.viewport(), location.x, location.y));
         swipe.addAction(input.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
-        ((AppiumDriver) AppDriver.getCurrentDriver()).perform(ImmutableList.of(swipe));
+        ((AppiumDriver) DriverManager.getDriver()).perform(ImmutableList.of(swipe));
     }
 
     public static void longPress_gesturePlugin(WebElement el) {
-        ((JavascriptExecutor) AppDriver.getCurrentDriver()).executeScript("gesture: longPress", ImmutableMap.of("elementId", ((RemoteWebElement) el).getId(), "pressure", 0.5, "duration", 800));
+        ((JavascriptExecutor) DriverManager.getDriver()).executeScript("gesture: longPress", ImmutableMap.of("elementId", ((RemoteWebElement) el).getId(), "pressure", 0.5, "duration", 800));
     }
 
     public static void swipe_gesturePlugin(WebElement el, String direction) {
-        ((JavascriptExecutor) AppDriver.getCurrentDriver()).executeScript("gesture: swipe", ImmutableMap.of("elementId", ((RemoteWebElement) el).getId(), "percentage", 50, "direction", direction));
+        ((JavascriptExecutor) DriverManager.getDriver()).executeScript("gesture: swipe", ImmutableMap.of("elementId", ((RemoteWebElement) el).getId(), "percentage", 50, "direction", direction));
     }
 
     private static Point getCenter(WebElement el) {
@@ -206,7 +209,7 @@ public class AppiumUtils {
     }
 
     public static void dragNDrop_gesture(WebElement source, WebElement target) {
-        ((JavascriptExecutor) AppDriver.getCurrentDriver()).executeScript("gesture: dragAndDrop", ImmutableMap.of("sourceId", ((RemoteWebElement) source).getId(), "destinationId", ((RemoteWebElement) target).getId()));
+        ((JavascriptExecutor) DriverManager.getDriver()).executeScript("gesture: dragAndDrop", ImmutableMap.of("sourceId", ((RemoteWebElement) source).getId(), "destinationId", ((RemoteWebElement) target).getId()));
     }
 
 //    public static void Drawing(WebElement drawPanel) {
@@ -223,7 +226,7 @@ public class AppiumUtils {
 
     public static void Drawing(By drawPanel) {
 
-        AppiumDriver driver = AppDriver.getCurrentDriver();
+        AppiumDriver driver = DriverManager.getDriver();
         WebElement element = driver.findElement(drawPanel);
 
         Point loc = element.getLocation();
@@ -252,88 +255,48 @@ public class AppiumUtils {
         driver.perform(Collections.singletonList(draw));
     }
 
-    public static void captureScreenShotOf(WebElement el, String fileName) {
-        File newImg = el.getScreenshotAs(OutputType.FILE);
-        try {
-            FileUtils.copyFile(newImg, new File("./screenshot/" + fileName + ".jpg"));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-//    public static void captureFullPageShot(String fileName) {
-//        File newImg = ((FirefoxDriver) AppDriver.getCurrentDriver()).getFullPageScreenshotAs(OutputType.FILE);
-//        try {
-//            FileUtils.copyFile(newImg, new File("./screenshot/" + fileName + ".jpg"));
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-//    }
-
-    public static String getScreenshot(String imagename) throws IOException, IOException {
-        TakesScreenshot ts = (TakesScreenshot) AppDriver.getCurrentDriver();
-        File f = ts.getScreenshotAs(OutputType.FILE);
-        String filePath = "./screenshot/" + imagename + ".jpg";
-        FileUtils.copyFile(f, new File(filePath));
-        return filePath;
-    }
-
-    public static String convertImg_Base64(String screenshotPath) throws IOException {
-        byte[] file = FileUtils.readFileToByteArray(new File(screenshotPath));
-        String base64Img = Base64.getEncoder().encodeToString(file);
-        return base64Img;
-    }
-
     public static void tap(int x, int y) {
         PointerInput input = new PointerInput(PointerInput.Kind.TOUCH, "finger1");
         Sequence tap = new Sequence(input, 1);
         tap.addAction(input.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), x, y));
         tap.addAction(input.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
         tap.addAction(input.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
-        ((AppiumDriver) AppDriver.getCurrentDriver()).perform(Arrays.asList(tap));
-    }
-
-    public static String takeScreenshot(String testName) {
-        try {
-            File src = ((TakesScreenshot) AppDriver.getCurrentDriver()).getScreenshotAs(OutputType.FILE);
-            String path = System.getProperty("user.dir") + "/screenshot/" + testName + ".png";
-            File dest = new File(path);
-            FileUtils.copyFile(src, dest);
-            return path;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+        ((AppiumDriver) DriverManager.getDriver()).perform(Arrays.asList(tap));
     }
 
     public static Logger getLogger(Class<?> clazz) {
         return LogManager.getLogger(clazz);
     }
 
-    public static JsonNode load(String fileName) {
-        try {
-            InputStream stream = AppiumUtils.class.getClassLoader().getResourceAsStream(fileName);
+    public static WebElement scrollToElement(By locator) {
 
-            ObjectMapper mapper = new ObjectMapper();
-            return mapper.readTree(stream);
-        } catch (Exception e) {
-            throw new RuntimeException("Error reading locator file: " + fileName, e);
+        int maxScrolls = 5;
+        Dimension size = DriverManager.getDriver().manage().window().getSize();
+        int startX = size.width / 2;
+        int startY = (int) (size.height * 0.8);
+        int endY = (int) (size.height * 0.2);
+
+
+        for (int i = 0; i < maxScrolls; i++) {
+            try {
+                WebElement element = (WebElement) DriverManager.getDriver().findElement(locator);
+                if (element.isDisplayed()) {
+                    return element; // ✅ Found
+                }
+            } catch (Exception e) {
+                // Element not found yet → scroll
+            }
+
+            PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+            Sequence swipe = new Sequence(finger, 1);
+            swipe.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), startX, startY));
+            swipe.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+            swipe.addAction(finger.createPointerMove(Duration.ofMillis(500), PointerInput.Origin.viewport(), startX, endY));
+            swipe.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+
+            DriverManager.getDriver().perform(Collections.singletonList(swipe));
         }
-    }
 
-    public static By getLocator(JsonNode node, String key) {
-        String type = node.get(key).get("type").asText();
-        String value = node.get(key).get("value").asText();
-
-        switch (type) {
-            case "xpath":
-                return AppiumBy.xpath(value);
-            case "accessibilityId":
-                return AppiumBy.accessibilityId(value);
-            case "id":
-                return By.id(value);
-            default:
-                throw new RuntimeException("Invalid locator type: " + type);
-        }
+        throw new RuntimeException("Element not found after scrolling: " + locator);
     }
-}
+    }

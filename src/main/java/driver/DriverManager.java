@@ -1,18 +1,14 @@
 package driver;
 
 import base.AppiumServer;
-import com.aventstack.extentreports.App;
 import io.appium.java_client.AppiumDriver;
-import utils.AppiumUtils;
-import org.apache.logging.log4j.Logger;
-import org.openqa.selenium.WebDriver;
 
-public class AppDriver {
+public class DriverManager {
 
     private static final ThreadLocal<AppiumDriver> driver = new ThreadLocal<>();
     private static final ThreadLocal<AppiumServer> server = new ThreadLocal<>();
 
-    public static AppiumDriver getCurrentDriver() {
+    public static AppiumDriver getDriver() {
         return driver.get();
     }
 
@@ -20,11 +16,20 @@ public class AppDriver {
         driver.set(drv);
     }
 
-    public static AppiumServer getAppiumServer() {
+    public static void unloadDriver() {
+        driver.remove();
+    }
+
+    public static AppiumServer getServer() {
         return server.get();
     }
 
-    public static void setAppiumServer(AppiumServer appiumServer) {
+    public static void setServer(AppiumServer appiumServer) {
         server.set(appiumServer);
     }
+
+    public static void unloadServer() {
+        server.remove();
+    }
+
 }

@@ -29,7 +29,7 @@
   },
   "termsOfService": {
     "type": "xpath",
-    "value": "//android.widget.TextView[@text=\"Terms of Service | Privacy Policy\"]"
+    "value": "//android.widget.TextView[@text=\"Terms  of Service | Privacy Policy\"]"
   },
   "menuButton": {
     "type": "xpath",

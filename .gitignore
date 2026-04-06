@@ -37,3 +37,17 @@ build/
 
 ### Mac OS ###
 .DS_Store
+__MACOSX/
+
+# Maven
+target/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Appium logs
+appium.log

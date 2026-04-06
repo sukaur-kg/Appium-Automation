@@ -1,15 +1,13 @@
 package utils;
 
-import driver.AppDriver;
+import driver.DriverManager;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.ios.IOSDriver;
 import io.appium.java_client.remote.SupportsContextSwitching;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
 import java.util.List;
 import java.util.Set;
 
@@ -19,11 +17,11 @@ import static utils.WaitUtils.waitForElement;
 public class WebUtils {
 
     public static WebElement getEl(By byLocator) {
-        return AppDriver.getCurrentDriver().findElement(byLocator);
+        return DriverManager.getDriver().findElement(byLocator);
     }
 
     public static List<WebElement> getEls(By byLocator) {
-        return AppDriver.getCurrentDriver().findElements(byLocator);
+        return DriverManager.getDriver().findElements(byLocator);
     }
 
     public static void click(By byLocator) {
@@ -44,9 +42,9 @@ public class WebUtils {
 
     public static String getText(By byLocator) {
         String str = "";
-        if (AppDriver.getCurrentDriver() instanceof AndroidDriver) {
+        if (DriverManager.getDriver() instanceof AndroidDriver) {
             str = getAttribute(byLocator, "text");
-        } else if (AppDriver.getCurrentDriver() instanceof IOSDriver) {
+        } else if (DriverManager.getDriver() instanceof IOSDriver) {
             str = getAttribute(byLocator, "label");
         }
         return str;
@@ -77,15 +75,15 @@ public class WebUtils {
     }
 
     public static Set<String> getContexts() {
-        return ((SupportsContextSwitching) AppDriver.getCurrentDriver()).getContextHandles();
+        return ((SupportsContextSwitching) DriverManager.getDriver()).getContextHandles();
     }
 
     public static String getCurrentContext() {
-        return ((SupportsContextSwitching) AppDriver.getCurrentDriver()).getContext();
+        return ((SupportsContextSwitching) DriverManager.getDriver()).getContext();
     }
 
     private Select getDropDownElement(By byLocator) {
-        return new Select(AppDriver.getCurrentDriver().findElement(byLocator));
+        return new Select(DriverManager.getDriver().findElement(byLocator));
     }
 
     private static Select getDropDownElement(WebElement el) {
