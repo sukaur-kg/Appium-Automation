@@ -22,7 +22,7 @@ public abstract class BaseTest {
     public final void setUp(
             String platform,
             @Optional String executionType,
-            @Optional String deviceName,
+            String deviceName,
             @Optional String port) throws Exception {
 
         this.executionType = executionType;
