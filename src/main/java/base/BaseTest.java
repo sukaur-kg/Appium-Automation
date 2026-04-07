@@ -23,7 +23,7 @@ public abstract class BaseTest {
             String platform,
             String executionType,
             String deviceName,
-            @Optional String port) throws Exception {
+            @Optional("4723") String port) throws Exception {
 
         this.executionType = executionType;
         DriverInitializer.initializeDriver(platform, executionType, deviceName, port);
