@@ -1,0 +1,11 @@
+<suite name="CrossPlatformSuite" parallel="tests" thread-count="2">
+        <test name="AndroidLocal">
+            <parameter name="platform" value="android"/>
+            <parameter name="deviceName" value="My Emulator"/>
+            <parameter name="port" value="4723"/>
+            <parameter name="executionType" value= "local"/>
+            <classes>
+                <class name="tests.PerformanceTest"/>
+            </classes>
+        </test>
+</suite>

@@ -37,7 +37,7 @@ public class AppiumServer {
             builder.withAppiumJS(new File(ConfigReader.get("appium.js.path"))).usingDriverExecutable(new File(ConfigReader.get("node.executable.path"))).usingPort(Integer.parseInt(port)).withLogFile(new File(logDir, "Appium_" + port + ".log"));
 
         } else if (env.equalsIgnoreCase("ci")) {
-            builder.usingAnyFreePort()   // Jenkins-friendly
+            builder.usingAnyFreePort()
                     .withLogFile(new File("logs/appium/Appium_CI.log"));
         }
         server = AppiumDriverLocalService.buildService(builder);
