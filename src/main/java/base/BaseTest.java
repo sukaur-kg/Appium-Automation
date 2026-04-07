@@ -21,7 +21,7 @@ public abstract class BaseTest {
     @Parameters({"platform", "executionType", "deviceName", "port"})
     public final void setUp(
             String platform,
-            @Optional String executionType,
+            String executionType,
             String deviceName,
             @Optional String port) throws Exception {
 

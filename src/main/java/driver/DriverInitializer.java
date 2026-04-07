@@ -21,12 +21,13 @@ public class DriverInitializer {
         ExecutionType executionType = ExecutionType.fromString(executionTypeName);
 
         AppiumDriver driver;
-
+        AppiumServer server = new AppiumServer(port);
         switch (executionType) {
             case LOCAL:
-                AppiumServer server = new AppiumServer(port);
-                server.start();
-                DriverManager.setServer(server); // FIX: was missing in original
+            case CI:
+                log.info("Starting execution in {}", executionType);
+                server.start(executionTypeName);
+                DriverManager.setServer(server);
                 driver = DriverFactory.createLocalDriver(platform, deviceName, port);
                 break;
 

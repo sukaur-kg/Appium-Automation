@@ -22,6 +22,7 @@
     <test name="AndroidLocal">
         <parameter name="platform" value="android"/>
         <parameter name="deviceName" value="My Emulator"/>
+        <parameter name="executionType" value= "ci"/>
         <classes>
             <class name="tests.CartTest"/>
         </classes>
@@ -30,6 +31,7 @@
     <test name="iOSLocal">
         <parameter name="platform" value="ios"/>
         <parameter name="deviceName" value="iPhone Air"/>
+        <parameter name="executionType" value= "ci"/>
         <classes>
             <class name="tests.CartTest"/>
         </classes>
