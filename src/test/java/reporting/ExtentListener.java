@@ -10,16 +10,6 @@ import utils.functional.ScreenshotUtils;
 
 /**
  * TestNG listener that bridges test results into ExtentReports.
- * <p>
- * FIX: Removed "extends BaseTest".
- * <p>
- * A listener is a framework observer — it must implement ITestListener only.
- * Extending BaseTest caused it to inherit @BeforeMethod / @AfterMethod
- * annotations, which TestNG could invoke during listener callbacks, triggering
- * unexpected driver setup and teardown outside of normal test execution.
- * <p>
- * FIX: Logger now uses LogManager directly instead of routing through
- * GestureUtils.getLogger() — a gesture utility has no business providing loggers.
  */
 public class ExtentListener implements ITestListener {  // FIX: was "extends BaseTest implements ITestListener"
 

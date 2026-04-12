@@ -9,7 +9,6 @@ import utils.functional.WebUtils;
 public class ArticlesPage extends BasePage {
 
     By eyeshadowpallete;
-    private WebDriver driver;
 
     public ArticlesPage() {
         eyeshadowpallete = JSONUtils.getLocator(locators, "eyeshadow");

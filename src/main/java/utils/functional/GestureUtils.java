@@ -212,18 +212,6 @@ public class GestureUtils {
         ((JavascriptExecutor) DriverManager.getDriver()).executeScript("gesture: dragAndDrop", ImmutableMap.of("sourceId", ((RemoteWebElement) source).getId(), "destinationId", ((RemoteWebElement) target).getId()));
     }
 
-//    public static void Drawing(WebElement drawPanel) {
-//
-//        Point location = drawPanel.getLocation();
-//        Dimension size = drawPanel.getSize();
-//
-//        Point pSource = new Point(location.x + size.getWidth() / 2, location.y + 10);
-//        Point pDest = new Point(location.x + size.getWidth() / 2, location.y + size.getHeight() - 10);
-//
-//        //The same way, try to identify the Points for horigental drawing
-//        swipe(pSource, pDest, SCROLL_DUR);
-//    }
-
     public static void Drawing(By drawPanel) {
 
         AppiumDriver driver = DriverManager.getDriver();
@@ -299,4 +287,4 @@ public class GestureUtils {
 
         throw new RuntimeException("Element not found after scrolling: " + locator);
     }
-    }
+}

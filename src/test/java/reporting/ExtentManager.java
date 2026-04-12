@@ -18,36 +18,29 @@ public class ExtentManager {
 
             reporter.config().setReportName("Appium Mobile Automation Report");
             reporter.config().setDocumentTitle("Test Execution Report");
-            reporter.config().setTheme(Theme.DARK);       // looks great on CI screens
+            reporter.config().setTheme(Theme.DARK);
             reporter.config().setTimeStampFormat("MMM dd, yyyy HH:mm:ss");
             reporter.config().setEncoding("UTF-8");
 
             extent = new ExtentReports();
             extent.attachReporter(reporter);
-
-            // Static system info
-            extent.setSystemInfo("Framework",   "Master Appium Framework");
-            extent.setSystemInfo("Author",       "Supreet");
-            extent.setSystemInfo("Platform",     ConfigReader.get("execution.env"));
+            extent.setSystemInfo("Framework", "Master Appium Framework");
+            extent.setSystemInfo("Author", "Supreet");
+            extent.setSystemInfo("Platform", ConfigReader.get("execution.env"));
             extent.setSystemInfo("Java Version", System.getProperty("java.version"));
-            extent.setSystemInfo("OS",           System.getProperty("os.name"));
-
-            // Dynamic device info (set after driver is ready — call enrichWithDeviceInfo())
+            extent.setSystemInfo("OS", System.getProperty("os.name"));
         }
         return extent;
     }
 
-    /**
-     * Call this once after the first driver session is created.
-     * Adds real device details to the report header.
-     */
     public static void enrichWithDeviceInfo() {
         AppiumDriver driver = DriverManager.getDriver();
         if (driver == null || extent == null) return;
         try {
-            extent.setSystemInfo("Device",           driver.getCapabilities().getCapability("deviceName").toString());
+            extent.setSystemInfo("Device", driver.getCapabilities().getCapability("deviceName").toString());
             extent.setSystemInfo("Platform Version", driver.getCapabilities().getCapability("platformVersion").toString());
-            extent.setSystemInfo("App Package",      ConfigReader.get("android.appPackage"));
-        } catch (Exception ignored) {}
+            extent.setSystemInfo("App Package", ConfigReader.get("android.appPackage"));
+        } catch (Exception ignored) {
+        }
     }
 }

@@ -11,12 +11,6 @@ import java.time.Duration;
 
 /**
  * Explicit wait utilities.
- *
- * Default timeout is now read from config.properties (wait.timeout.seconds)
- *
- * waitForVisibility() and waitForClickability() — tests were calling
- * waitForElement() (presence) and then immediately clicking, which can fail if
- * the element is present but not yet interactable.
  */
 public class WaitUtils {
 
@@ -39,8 +33,6 @@ public class WaitUtils {
         return new WebDriverWait(DriverManager.getDriver(),
                 Duration.ofSeconds(timeoutSeconds));
     }
-
-    // Presence (element in DOM, may not be visible)
 
     public static WebElement waitForElement(By locator) {
         return getWait().until(ExpectedConditions.presenceOfElementLocated(locator));
@@ -67,12 +59,10 @@ public class WaitUtils {
 
     // Compound helpers
 
-    /** Waits until clickable, then clicks. */
     public static void waitAndClick(By locator) {
         waitForClickability(locator).click();
     }
 
-    /** Waits until present, clears, then types. */
     public static void waitAndSendText(By locator, String text) {
         WebElement el = waitForElement(locator);
         el.clear();

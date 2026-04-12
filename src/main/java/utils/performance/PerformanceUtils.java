@@ -19,10 +19,6 @@ import java.util.Map;
      *   - Snapshots CPU + memory via Appium's getPerformanceData()
      *   - Wraps crash + ANR checks into a single call
      *
-     * What this does NOT do:
-     *   - True user-facing performance (Appium overhead is included in every timing)
-     *   - Firebase Performance SDK traces (those live inside the app, not the test)
-     *
      * Usage:
      *   PerformanceUtils.startTimer("login_flow");
      *   loginPage.loginToApp();

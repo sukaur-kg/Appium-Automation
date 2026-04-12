@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Configuration status="WARN">
     <Appenders>
-
-        <!-- Console Log -->
         <Console name="Console" target="SYSTEM_OUT">
             <PatternLayout pattern="%d{HH:mm:ss} [%t] %-5level - %msg%n" />
         </Console>
-
-        <!-- File Log -->
         <RollingFile name="FileLogger"
                      fileName="logs/framework.log"
                      filePattern="logs/app-%d{MM-dd-yy-HH-mm}.log.gz">
-
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p [%c{1}] - %m%n"/>
             <Policies>
                 <SizeBasedTriggeringPolicy size="10MB"/>
@@ -19,7 +14,6 @@
         </RollingFile>
 
     </Appenders>
-
     <Loggers>
         <Root level="info">
             <AppenderRef ref="Console"/>
