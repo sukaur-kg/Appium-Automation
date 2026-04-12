@@ -7,8 +7,8 @@ import org.testng.annotations.Test;
 import pages.ArticlesPage;
 import reporting.ExtentListener;
 import reporting.ExtentTestManager;
-import utils.Performance.FirebaseUtils;
-import utils.Performance.PerformanceUtils;
+import utils.performance.FirebaseUtils;
+import utils.performance.PerformanceUtils;
 
 import java.util.Map;
 

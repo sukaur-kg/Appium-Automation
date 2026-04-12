@@ -2,9 +2,9 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import utils.JSONUtils;
-import utils.WaitUtils;
-import utils.WebUtils;
+import utils.functional.JSONUtils;
+import utils.functional.WaitUtils;
+import utils.functional.WebUtils;
 
 public class ArticlesPage extends BasePage {
 

@@ -1,4 +1,4 @@
-package utils;
+package utils.functional;
 
 import driver.DriverManager;
 import io.appium.java_client.android.AndroidDriver;
@@ -11,7 +11,7 @@ import org.openqa.selenium.support.ui.Select;
 import java.util.List;
 import java.util.Set;
 
-import static utils.WaitUtils.waitForElement;
+import static utils.functional.WaitUtils.waitForElement;
 
 
 public class WebUtils {

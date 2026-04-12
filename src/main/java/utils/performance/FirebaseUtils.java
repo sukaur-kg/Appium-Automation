@@ -1,4 +1,4 @@
-package utils.Performance;
+package utils.performance;
 
 import driver.DriverManager;
 import io.appium.java_client.android.AndroidDriver;

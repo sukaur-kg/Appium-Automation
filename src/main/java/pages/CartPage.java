@@ -1,10 +1,10 @@
 package pages;
 
-import utils.JSONUtils;
-import utils.WebUtils;
+import utils.functional.JSONUtils;
+import utils.functional.WebUtils;
 import org.openqa.selenium.By;
 
-import static utils.WaitUtils.waitForElement;
+import static utils.functional.WaitUtils.waitForElement;
 
 public class CartPage extends BasePage {
 

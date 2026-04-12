@@ -3,7 +3,7 @@ package pages;
 import com.fasterxml.jackson.databind.JsonNode;
 import driver.DriverManager;
 import io.appium.java_client.android.AndroidDriver;
-import utils.JSONUtils;
+import utils.functional.JSONUtils;
 
 public class BasePage {
 

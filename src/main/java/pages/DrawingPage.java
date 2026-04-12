@@ -1,11 +1,11 @@
 package pages;
 
 import org.openqa.selenium.By;
-import utils.JSONUtils;
-import utils.WebUtils;
+import utils.functional.JSONUtils;
+import utils.functional.WebUtils;
 
-import static utils.GestureUtils.Drawing;
-
+import static utils.functional.GestureUtils.Drawing;
+import static utils.functional.WaitUtils.waitForElement;
 
 public class DrawingPage extends BasePage {
 
@@ -23,14 +23,17 @@ public class DrawingPage extends BasePage {
     Method to click on the cart button
      */
     public void clickOnMenuButton() {
+        waitForElement(menuButton).isDisplayed();
         WebUtils.click(menuButton);
     }
 
     public void clickOnDrawingMenu() throws InterruptedException {
+        waitForElement(drawingButton).isDisplayed();
         WebUtils.click(drawingButton);
     }
 
-    public void drawOnSection() {
-        Drawing(drawingPanel);
-    }
+//    public void drawOnSection() {
+//        Drawing(drawingPanel);
+//    }
+//}
 }

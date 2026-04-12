@@ -1,4 +1,4 @@
-package utils;
+package utils.functional;
 
 import base.ConfigReader;
 import driver.DriverManager;

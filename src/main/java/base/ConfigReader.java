@@ -44,7 +44,6 @@ public class ConfigReader {
         if (propVal != null && !propVal.isBlank()) {
             return propVal.trim();
         }
-
         throw new RuntimeException(
                 "Config key '" + key + "' not found in config.properties " +
                         "and env var '" + envKey + "' is not set.");

@@ -1,11 +1,14 @@
 package pages;
 
-import utils.JSONUtils;
-import utils.WebUtils;
+import driver.DriverManager;
+import io.appium.java_client.AppiumDriver;
+import org.openqa.selenium.WebDriver;
+import utils.functional.JSONUtils;
+import utils.functional.WebUtils;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 
-import static utils.WaitUtils.waitForElement;
+import static utils.functional.WaitUtils.waitForElement;
 
 public class ProductPage extends BasePage {
 

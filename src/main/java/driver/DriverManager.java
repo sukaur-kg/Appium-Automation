@@ -5,6 +5,7 @@ import io.appium.java_client.AppiumDriver;
 
 public class DriverManager {
 
+    //Thread safe driver management, each thread gets its own driver and server instance
     private static final ThreadLocal<AppiumDriver> driver = new ThreadLocal<>();
     private static final ThreadLocal<AppiumServer> server = new ThreadLocal<>();
 

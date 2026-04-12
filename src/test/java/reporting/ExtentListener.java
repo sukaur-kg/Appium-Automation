@@ -6,7 +6,7 @@ import org.apache.logging.log4j.Logger;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
-import utils.ScreenshotUtils;
+import utils.functional.ScreenshotUtils;
 
 /**
  * TestNG listener that bridges test results into ExtentReports.

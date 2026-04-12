@@ -1,0 +1,17 @@
+<!--<suite name="CrossPlatformSuite" data-provider-thread-count="4">-->
+<!--    <test name="Browserstack">-->
+<!--        <classes>-->
+<!--            <class name="tests.CartTest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+<!--</suite>-->
+
+<suite name="CrossPlatformSuite" parallel="tests" thread-count="2">
+
+<test name="Browserstack execution">
+    <classes>
+        <class name="tests.DrawingTest"/>
+        <class name="tests.CartTest"/>
+    </classes>
+</test>
+</suite>

@@ -14,26 +14,35 @@ public class DriverInitializer {
 
     private static final Logger log = LogManager.getLogger(DriverInitializer.class);
 
-    public static void initializeDriver(String platformName, String executionTypeName,
-                                        String deviceName, String port) throws Exception {
+    /**
+     * @param port  May be null for CI / BrowserStack rows in the device matrix.
+     */
+    public static void initializeDriver(String platformName,
+                                        String executionTypeName,
+                                        String deviceName,
+                                        String platformVersion,
+                                        String port) throws Exception {
 
         Platform platform = Platform.fromString(platformName);
         ExecutionType executionType = ExecutionType.fromString(executionTypeName);
 
         AppiumDriver driver;
-        AppiumServer server = new AppiumServer(port);
         switch (executionType) {
+
             case LOCAL:
             case CI:
-                log.info("Starting execution in {}", executionType);
+                AppiumServer server = new AppiumServer(port);
                 server.start(executionTypeName);
                 DriverManager.setServer(server);
-                driver = DriverFactory.createLocalDriver(platform, deviceName, port);
+                String resolvedPort = server.getResolvedPort();
+                log.info("Appium started on port {} (requested: {})", resolvedPort, port);
+                driver = DriverFactory.createLocalDriver(platform, deviceName, resolvedPort);
                 break;
 
             case BROWSERSTACK:
-                log.info("Connecting to BrowserStack cloud");
-                driver = DriverFactory.createBrowserStackDriver(platform);
+                log.info("Connecting to BrowserStack cloud for platform={}, device={}",
+                        platform, deviceName);
+                driver = DriverFactory.createBrowserStackDriver(platform, deviceName, platformVersion);
                 break;
 
             default:
@@ -41,12 +50,12 @@ public class DriverInitializer {
         }
 
         DriverManager.setDriver(driver);
-        log.info("Driver initialised — platform={}, executionType={}", platform, executionType);
+        log.info("Driver ready — platform={}, executionType={}, thread={}",
+                platform, executionType, Thread.currentThread().getName());
     }
 
     /**
-     * Quits the driver and stops the local Appium server, then clears both
-     * ThreadLocal slots so no state leaks to the next test on this thread.
+     * Quits the driver and stops the local Appium server.
      */
     public static void quitDriver() {
         AppiumDriver driver = DriverManager.getDriver();

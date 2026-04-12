@@ -42,6 +42,11 @@ __MACOSX/
 # Maven
 target/
 
+log/
+logs/
+report/
+screenshot/
+
 # Logs
 *.log
 

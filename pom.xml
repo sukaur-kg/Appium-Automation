@@ -81,16 +81,6 @@
             <version>9.2.0</version>
         </dependency>
 
-
-
-        <!--        &lt;!&ndash; https://mvnrepository.com/artifact/com.browserstack/browserstack-java-sdk &ndash;&gt;-->
-<!--        <dependency>-->
-<!--            <groupId>com.browserstack</groupId>-->
-<!--            <artifactId>browserstack-java-sdk</artifactId>-->
-<!--            <version>LATEST</version>-->
-<!--            <scope>compile</scope>-->
-<!--        </dependency>-->
-
     </dependencies>
 
     <build>

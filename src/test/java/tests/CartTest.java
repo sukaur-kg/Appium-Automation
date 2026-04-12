@@ -12,19 +12,17 @@ import retry.RetryAnalyzer;
 @Listeners(ExtentListener.class)
 public class CartTest extends BaseTest {
 
-    private ProductPage productPage;
-    private CartPage cartPage;
-    private LoginPage loginPage;
+    @Test(dataProvider = "deviceMatrix")
+    public void addProductToCart(String platform,
+                                 String deviceName,
+                                 String platformVersion,
+                                 String executionType,
+                                 String port) throws InterruptedException {
 
-    @Override
-    protected void initPageObjects() {
-        loginPage = new LoginPage();
-        productPage = new ProductPage();
-        cartPage = new CartPage();
-    }
+        LoginPage loginPage = new LoginPage();
+        ProductPage productPage = new ProductPage();
+        CartPage cartPage = new CartPage();
 
-    @Test(retryAnalyzer = RetryAnalyzer.class)
-    public void addProductToCart() throws InterruptedException {
         loginPage.loginToApp();
         productPage.addProduct();
         cartPage.clickOnCartButton();

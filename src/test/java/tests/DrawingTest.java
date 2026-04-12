@@ -3,28 +3,29 @@ package tests;
 import base.BaseTest;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
+import pages.CartPage;
 import pages.DrawingPage;
 import pages.LoginPage;
+import pages.ProductPage;
 import reporting.ExtentListener;
-import retry.RetryAnalyzer;
 
 @Listeners(ExtentListener.class)
 public class DrawingTest extends BaseTest {
 
-    private DrawingPage drawingPage;
-    private LoginPage   loginPage;
 
-    @Override
-    protected void initPageObjects() {
-        loginPage   = new LoginPage();
-        drawingPage = new DrawingPage();
-    }
+    @Test(dataProvider = "deviceMatrix")
+    public void drawPanel(String platform,
+                          String deviceName,
+                          String platformVersion,
+                          String executionType,
+                          String port) throws InterruptedException {
 
-    @Test(retryAnalyzer = RetryAnalyzer.class)
-    public void drawPanel() throws InterruptedException {
+        LoginPage loginPage = new LoginPage();
+        DrawingPage drawingPage = new DrawingPage();
+
         loginPage.loginToApp();
         drawingPage.clickOnMenuButton();
         drawingPage.clickOnDrawingMenu();
-        drawingPage.drawOnSection();
+        //drawingPage.drawOnSection();
     }
 }

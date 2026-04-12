@@ -13,18 +13,20 @@ import org.apache.logging.log4j.Logger;
 import java.net.URL;
 
 /**
- * Builds AppiumDriver instances for local and BrowserStack execution.
+ * Builds AppiumDriver instances for local/CI and BrowserStack execution.
  */
 public class DriverFactory {
 
     private static final Logger log = LogManager.getLogger(DriverFactory.class);
 
+    /**
+     * Creates a driver for LOCAL or CI execution.
+     */
     public static AppiumDriver createLocalDriver(Platform platform,
                                                  String deviceName,
                                                  String port) throws Exception {
         String serverUrl = "http://127.0.0.1:" + port;
-        log.info("Creating LOCAL driver — platform={}, device={}, port={}",
-                platform, deviceName, port);
+        log.info("Creating local driver — platform={}, device={}, url={}", platform, deviceName, serverUrl);
 
         switch (platform) {
             case ANDROID:
@@ -50,34 +52,42 @@ public class DriverFactory {
         }
     }
 
-    public static AppiumDriver createBrowserStackDriver(Platform platform) throws Exception {
-        String username = ConfigReader.getOrThrow("bs.username");
+
+    /**
+     * Creates a driver for BrowserStack cloud execution
+     */
+    public static AppiumDriver createBrowserStackDriver(Platform platform,
+                                                        String deviceName,
+                                                        String platformVersion) throws Exception {
+
+        String username  = ConfigReader.getOrThrow("bs.username");
         String accessKey = ConfigReader.getOrThrow("bs.accesskey");
-        String hubUrl = "https://" + username + ":" + accessKey
-                + "@hub-cloud.browserstack.com/wd/hub";
-        log.info("Creating BROWSERSTACK driver — platform={}", platform);
+        String hubUrl    = "https://" + username + ":" + accessKey + "@hub-cloud.browserstack.com/wd/hub";
+
+        log.info("Creating BROWSERSTACK driver — platform={}, device={}, version={}",
+                platform, deviceName, platformVersion);
 
         switch (platform) {
             case ANDROID:
                 UiAutomator2Options androidOptions = new UiAutomator2Options();
                 androidOptions.setPlatformName("Android");
-                androidOptions.setDeviceName(ConfigReader.get("bs.android.device"));
-                androidOptions.setPlatformVersion(ConfigReader.get("bs.android.version"));
+                androidOptions.setDeviceName(deviceName);
+                androidOptions.setPlatformVersion(platformVersion);
                 androidOptions.setApp(ConfigReader.get("bs.android.app"));
-                androidOptions.setCapability("project", "Mobile Framework");
-                androidOptions.setCapability("build", "Build 1");
-                androidOptions.setCapability("name", "Android Test");
+                androidOptions.setCapability("project", ConfigReader.get("bs.project"));
+                androidOptions.setCapability("build",   ConfigReader.get("bs.build"));
+                androidOptions.setCapability("name",    "Android Test - " + deviceName);
                 return new AndroidDriver(new URL(hubUrl), androidOptions);
 
             case IOS:
                 XCUITestOptions iosOptions = new XCUITestOptions();
                 iosOptions.setPlatformName("iOS");
-                iosOptions.setDeviceName(ConfigReader.get("bs.ios.device"));
-                iosOptions.setPlatformVersion(ConfigReader.get("bs.ios.version"));
+                iosOptions.setDeviceName(deviceName);
+                iosOptions.setPlatformVersion(platformVersion);
                 iosOptions.setApp(ConfigReader.get("bs.ios.app"));
-                iosOptions.setCapability("project", "Mobile Framework");
-                iosOptions.setCapability("build", "Build 1");
-                iosOptions.setCapability("name", "iOS Test");
+                iosOptions.setCapability("project", ConfigReader.get("bs.project"));
+                iosOptions.setCapability("build",   ConfigReader.get("bs.build"));
+                iosOptions.setCapability("name",    "iOS Test - " + deviceName);
                 return new IOSDriver(new URL(hubUrl), iosOptions);
 
             default:

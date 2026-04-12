@@ -1,4 +1,4 @@
-<suite name="CrossPlatformSuite" parallel="tests" thread-count="2">
+<suite name="CrossPlatformSuite" parallel="methods" thread-count="2">
 
 <!--    <test name="AndroidLocal">-->
 <!--        <parameter name="platform" value="android"/>-->
@@ -19,23 +19,23 @@
 <!--        </classes>-->
 <!--    </test>-->
 
-    <test name="AndroidLocal">
-        <parameter name="platform" value="android"/>
-        <parameter name="deviceName" value="My Emulator"/>
-        <parameter name="executionType" value= "ci"/>
-        <classes>
-            <class name="tests.CartTest"/>
-        </classes>
-    </test>
+<!--    <test name="AndroidLocal">-->
+<!--        <parameter name="platform" value="android"/>-->
+<!--        <parameter name="deviceName" value="My Emulator"/>-->
+<!--        <parameter name="executionType" value= "ci"/>-->
+<!--        <classes>-->
+<!--            <class name="tests.CartTest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
 
-    <test name="iOSLocal">
-        <parameter name="platform" value="ios"/>
-        <parameter name="deviceName" value="iPhone Air"/>
-        <parameter name="executionType" value= "ci"/>
-        <classes>
-            <class name="tests.CartTest"/>
-        </classes>
-    </test>
+<!--    <test name="iOSLocal">-->
+<!--        <parameter name="platform" value="ios"/>-->
+<!--        <parameter name="deviceName" value="iPhone Air"/>-->
+<!--        <parameter name="executionType" value= "ci"/>-->
+<!--        <classes>-->
+<!--            <class name="tests.CartTest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
 
 <!--    <test name="Android_BrowserStack">-->
 <!--        <parameter name="platform" value="android"/>-->
@@ -51,4 +51,29 @@
 <!--            <class name="tests.CartTest"/>-->
 <!--        </classes>-->
 <!--    </test>-->
+
+<!--    <test name="Android_BS_Pixel7">-->
+<!--        <parameter name="platform" value="android"/>-->
+<!--        <parameter name="executionType" value="browserstack"/>-->
+<!--        <parameter name="deviceName" value="Google Pixel 7 Pro"/>-->
+<!--        <parameter name="platformVersion" value="13.0"/>-->
+<!--        <classes>-->
+<!--            <class name="tests.CartTest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+
+<!--    <test name="Android_BS_Redmi">-->
+<!--        <parameter name="platform" value="android"/>-->
+<!--        <parameter name="executionType" value="browserstack"/>-->
+<!--        <parameter name="deviceName" value="Xiaomi Redmi Note 9"/>-->
+<!--        <parameter name="platformVersion" value="10.0"/>-->
+<!--        <classes>-->
+<!--            <class name="tests.CartTest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+    <test name="AllDevicesExecution">
+        <classes>
+            <class name="tests.CartTest"/>
+        </classes>
+    </test>
 </suite>

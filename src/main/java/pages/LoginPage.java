@@ -1,16 +1,14 @@
 package pages;
 
-import utils.GestureUtils;
-import utils.JSONUtils;
+import utils.functional.GestureUtils;
+import utils.functional.JSONUtils;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import utils.WebUtils;
+import utils.functional.WebUtils;
 
 public class LoginPage extends BasePage {
 
     By userName;
     By loginButton;
-    private WebDriver driver;
 
     public LoginPage() {
         userName = JSONUtils.getLocator(locators, "userName");
