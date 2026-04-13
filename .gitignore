@@ -56,3 +56,5 @@ screenshot/
 
 # Appium logs
 appium.log
+
+src/test/resources/config.properties

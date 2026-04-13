@@ -15,7 +15,7 @@ import java.time.Duration;
 public class AppiumServer {
 
     private AppiumDriverLocalService server;
-    private final String port; // null means "any free port"
+    private final String port;
 
     public AppiumServer(String port) {
         this.port = port;

@@ -1,6 +1,7 @@
 <suite name="CrossPlatformSuite">
 
-<test name="AndroidLocal">
+<test name="Performance Test Execution">
+    <parameter name="sheetName" value="performance"/>
     <classes>
         <class name="tests.PerformanceTest"/>
     </classes>

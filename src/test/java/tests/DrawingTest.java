@@ -18,7 +18,10 @@ public class DrawingTest extends BaseTest {
                           String deviceName,
                           String platformVersion,
                           String executionType,
-                          String port) throws InterruptedException {
+                          String port,String appPackage,      // ← new
+                          String appActivity,     // ← new
+                          String automationName,  // ← new
+                          String bundleId ) throws InterruptedException {
 
         LoginPage loginPage = new LoginPage();
         DrawingPage drawingPage = new DrawingPage();

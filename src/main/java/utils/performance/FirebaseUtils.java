@@ -85,7 +85,6 @@ public class FirebaseUtils {
         try {
             List<LogEntry> entries = DriverManager.getDriver()
                     .manage().logs().get("logcat").getAll();
-
             String fullLogs = entries.stream()
                     .map(LogEntry::getMessage)
                     .collect(Collectors.joining("\n"));

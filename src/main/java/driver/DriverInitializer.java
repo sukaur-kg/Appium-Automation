@@ -13,45 +13,46 @@ import org.apache.logging.log4j.Logger;
 public class DriverInitializer {
 
     private static final Logger log = LogManager.getLogger(DriverInitializer.class);
-
-    /**
-     * @param port  May be null for CI / BrowserStack rows in the device matrix.
-     */
     public static void initializeDriver(String platformName,
                                         String executionTypeName,
                                         String deviceName,
                                         String platformVersion,
-                                        String port) throws Exception {
+                                        String port,
+                                        String appPackage,
+                                        String appActivity,
+                                        String automationName,
+                                        String bundleId
+    ) throws Exception {
 
         Platform platform = Platform.fromString(platformName);
         ExecutionType executionType = ExecutionType.fromString(executionTypeName);
 
         AppiumDriver driver;
         switch (executionType) {
-
             case LOCAL:
             case CI:
                 AppiumServer server = new AppiumServer(port);
                 server.start(executionTypeName);
                 DriverManager.setServer(server);
                 String resolvedPort = server.getResolvedPort();
-                log.info("Appium started on port {} (requested: {})", resolvedPort, port);
-                driver = DriverFactory.createLocalDriver(platform, deviceName, resolvedPort);
+                driver = DriverFactory.createLocalDriver(
+                        platform, deviceName, resolvedPort,
+                        appPackage, appActivity, automationName, bundleId
+                );
                 break;
 
             case BROWSERSTACK:
-                log.info("Connecting to BrowserStack cloud for platform={}, device={}",
-                        platform, deviceName);
-                driver = DriverFactory.createBrowserStackDriver(platform, deviceName, platformVersion);
+                driver = DriverFactory.createBrowserStackDriver(
+                        platform, deviceName, platformVersion,
+                        appPackage, appActivity, automationName, bundleId
+                );
                 break;
 
             default:
-                throw new IllegalArgumentException("Unknown execution type: " + executionType);
+                throw new IllegalArgumentException("Unknown execution type:" + executionType);
         }
 
         DriverManager.setDriver(driver);
-        log.info("Driver ready — platform={}, executionType={}, thread={}",
-                platform, executionType, Thread.currentThread().getName());
     }
 
     /**

@@ -23,18 +23,24 @@ public class ExcelUtils {
             for (int i = 1; i <= sheet.getLastRowNum(); i++) {
                 Row row = sheet.getRow(i);
                 if (row == null) continue;
+                String platform        = getCellValue(row.getCell(0), formatter, evaluator);
+                String deviceName      = getCellValue(row.getCell(1), formatter, evaluator);
+                String platformVersion = getCellValue(row.getCell(2), formatter, evaluator);
+                String executionType   = getCellValue(row.getCell(3), formatter, evaluator);
+                String port            = getCellValue(row.getCell(4), formatter, evaluator);
+                String appPackage      = getCellValue(row.getCell(5), formatter, evaluator);
+                String appActivity     = getCellValue(row.getCell(6), formatter, evaluator);
+                String automationName  = getCellValue(row.getCell(7), formatter, evaluator);
+                String bundleId        = getCellValue(row.getCell(8), formatter, evaluator);
 
-                String platform      = getCellValue(row.getCell(0), formatter, evaluator);
-                String deviceName    = getCellValue(row.getCell(1), formatter, evaluator);
-                String version       = getCellValue(row.getCell(2), formatter, evaluator);
-                String executionType = getCellValue(row.getCell(3), formatter, evaluator);
-                String port          = getCellValue(row.getCell(4), formatter, evaluator);
-                if (platform.isBlank() && deviceName.isBlank() && version.isBlank()
-                        && executionType.isBlank() && port.isBlank()) {
-                    continue;
-                }
+                if (platform.isBlank() && deviceName.isBlank()) continue;
 
-                data.add(new Object[]{platform, deviceName, version, executionType, port});
+                data.add(new Object[]{
+                        platform, deviceName, platformVersion,
+                        executionType, port,
+                        appPackage, appActivity, automationName,
+                        bundleId
+                });
             }
 
             return data.toArray(new Object[0][]);

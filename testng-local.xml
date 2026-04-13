@@ -1,12 +1,10 @@
 <suite name="CrossPlatformSuite" parallel="tests" thread-count="2">
 
-    <test name="execution">
+    <test name="Local Execution">
+        <parameter name="sheetName" value="local"/>
         <classes>
             <class name="tests.DrawingTest"/>
             <class name="tests.CartTest"/>
         </classes>
     </test>
 </suite>
-
-<!--drwaing - 2 times in android and ios thread 1- android -->
-<!--cart 2 times in android and ios thraed1 0 ios-->

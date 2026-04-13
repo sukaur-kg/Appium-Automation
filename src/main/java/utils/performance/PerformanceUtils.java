@@ -11,28 +11,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-    /**
-     * Regression timing and resource snapshot utilities.
-     *
-     * What this does well:
-     *   - Times how long a UI flow takes (regression guard: fail if 2x slower than last week)
-     *   - Snapshots CPU + memory via Appium's getPerformanceData()
-     *   - Wraps crash + ANR checks into a single call
-     *
-     * Usage:
-     *   PerformanceUtils.startTimer("login_flow");
-     *   loginPage.loginToApp();
-     *   long ms = PerformanceUtils.stopTimer("login_flow");
-     *   Assert.assertTrue(ms < 3000, "Login regressed: " + ms + "ms");
-     */
     public class PerformanceUtils {
 
         private static final Logger log = LogManager.getLogger(PerformanceUtils.class);
 
         private static final Map<String, Instant> activeTimers = new HashMap<>();
         private static final Map<String, Long>    timerResults = new HashMap<>();
-
-        // ── Timing ────────────────────────────────────────────────────────────────
 
         public static void startTimer(String name) {
             activeTimers.put(name, Instant.now());
@@ -60,20 +44,13 @@ import java.util.Map;
             return timerResults.getOrDefault(name, -1L);
         }
 
-        /** Call in @AfterMethod to keep results clean between tests. */
         public static void clearAll() {
             activeTimers.clear();
             timerResults.clear();
         }
 
-        // ── CPU / memory via Appium ───────────────────────────────────────────────
-        // NOTE: These use Appium's getPerformanceData() which reads /proc on the device.
-        // Results are approximate and include Appium's own test process overhead.
-        // Use these for RELATIVE comparison (is it worse than yesterday?) not absolute.
-
         /**
          * Returns CPU usage as a percentage for the app under test.
-         * Returns -1 if data is unavailable on this device/Android version.
          */
         public static double getCpuPercent() {
             if (!(DriverManager.getDriver() instanceof AndroidDriver)) return -1;
@@ -83,11 +60,8 @@ import java.util.Map;
                         android.getCurrentPackage(), "cpuinfo", 5);
 
                 if (data == null || data.size() < 2) return -1;
-
                 List<Object> headers = data.get(0);
                 List<Object> values  = data.get(1);
-
-                // "user" column = app CPU. Some devices use different column names.
                 int idx = headers.indexOf("user");
                 if (idx == -1) idx = 0;
 
@@ -102,7 +76,6 @@ import java.util.Map;
 
         /**
          * Returns total private dirty memory in KB for the app under test.
-         * Returns -1 if data is unavailable.
          */
         public static long getMemoryKb() {
             if (!(DriverManager.getDriver() instanceof AndroidDriver)) return -1;
@@ -141,7 +114,6 @@ import java.util.Map;
                     s.get("memory_kb"),
                     crash.crashed
             );
-
             return s;
         }
     }
