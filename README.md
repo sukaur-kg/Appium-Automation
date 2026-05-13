@@ -491,18 +491,6 @@ env:
 ```
 
 ---
-
-## Known Issues & Roadmap
-
-### Known Issues
-
-| Issue | Impact | Fix |
-|-------|--------|-----|
-| `initPageObjects()` is never called by `BaseTest` | Tests that override it don't benefit from the hook | Add `initPageObjects()` at end of `setUp()` |
-| `Thread.sleep()` in scroll loops | Increases test runtime; fragile on slow devices | Replace with `FluentWait` polling |
-| BrowserStack credentials in `config.properties` | Security risk if file is committed | Use env vars; remove file entries |
-| `utils/Performance` package uses capital `P` | Violates Java naming convention | Rename to `utils.performance` |
-
 ### Roadmap
 
 - [ ] iOS support for `PerformanceUtils` (currently Android-only)
@@ -520,5 +508,4 @@ env:
 **Supreet Kaur** — QA Architect
 
 ---
-
 *Built with Java and Appium*

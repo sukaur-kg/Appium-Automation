@@ -47,7 +47,7 @@ public class ScreenshotUtils {
     public static String takeScreenshot(String testName) {
         try {
             File src = ((TakesScreenshot) DriverManager.getDriver()).getScreenshotAs(OutputType.FILE);
-            String path = System.getProperty("user.dir") + "/screenshot/" + testName + ".png";
+            String path = System.getProperty("user.dir") + "/report/screenshot/" + testName + ".png";
             File dest = new File(path);
             FileUtils.copyFile(src, dest);
             return path;
