@@ -76,21 +76,6 @@ public abstract class BaseTest {
         }
     }
 
-
-//    private void resetAppState(String platform) {
-//
-//        if (!platform.equalsIgnoreCase("android")) return;
-//        try {
-//            String appPackage = ConfigReader.get("android.appPackage");
-//            AndroidDriver android = (AndroidDriver) DriverManager.getDriver();
-//            android.terminateApp(appPackage);
-//            android.activateApp(appPackage);
-//            log.debug("App reset: terminated and relaunched {}", appPackage);
-//        } catch (Exception e) {
-//            log.warn("App reset skipped — {}", e.getMessage());
-//        }
-//    }
-
     private void markBrowserStackSession(AppiumDriver driver, ITestResult result) {
         String status = result.getStatus() == ITestResult.SUCCESS ? "passed" : "failed";
         String reason = result.getMethod().getMethodName();
