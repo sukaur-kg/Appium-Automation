@@ -269,7 +269,7 @@ public class GestureUtils {
             try {
                 WebElement element = (WebElement) DriverManager.getDriver().findElement(locator);
                 if (element.isDisplayed()) {
-                    return element; // ✅ Found
+                    return element;
                 }
             } catch (Exception e) {
                 // Element not found yet → scroll

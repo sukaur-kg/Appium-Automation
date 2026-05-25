@@ -58,7 +58,6 @@ public class WaitUtils {
     }
 
     // Compound helpers
-
     public static void waitAndClick(By locator) {
         waitForClickability(locator).click();
     }

@@ -1,8 +1,5 @@
 package pages;
 
-import driver.DriverManager;
-import io.appium.java_client.AppiumDriver;
-import org.openqa.selenium.WebDriver;
 import utils.functional.JSONUtils;
 import utils.functional.WebUtils;
 import org.openqa.selenium.By;

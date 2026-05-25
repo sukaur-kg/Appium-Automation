@@ -3,8 +3,6 @@ package pages;
 import org.openqa.selenium.By;
 import utils.functional.JSONUtils;
 import utils.functional.WebUtils;
-
-import static utils.functional.GestureUtils.Drawing;
 import static utils.functional.WaitUtils.waitForElement;
 
 public class DrawingPage extends BasePage {
@@ -31,9 +29,4 @@ public class DrawingPage extends BasePage {
         waitForElement(drawingButton).isDisplayed();
         WebUtils.click(drawingButton);
     }
-
-//    public void drawOnSection() {
-//        Drawing(drawingPanel);
-//    }
-//}
 }
