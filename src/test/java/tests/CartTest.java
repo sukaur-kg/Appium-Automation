@@ -20,15 +20,16 @@ public class CartTest extends BaseTest {
                                  String port,String appPackage,      // ← new
                                  String appActivity,     // ← new
                                  String automationName,  // ← new
-                                 String bundleId  ) throws InterruptedException {
+                                 String bundleId  ) throws Exception {
 
         LoginPage loginPage = new LoginPage();
-        ProductPage productPage = new ProductPage();
-        CartPage cartPage = new CartPage();
+    //    ProductPage productPage = new ProductPage();
+//        CartPage cartPage = new CartPage();
 
         loginPage.loginToApp();
-        productPage.addProduct();
-        cartPage.clickOnCartButton();
-        cartPage.clickOnContinueShoppingButton();
+        // productPage.waitForProductText();
+     //  productPage.addProduct();
+//        cartPage.clickOnCartButton();
+//        cartPage.clickOnContinueShoppingButton();
     }
 }

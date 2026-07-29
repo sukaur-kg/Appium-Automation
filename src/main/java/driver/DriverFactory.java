@@ -15,7 +15,7 @@ import java.net.URL;
 /**
  * Builds AppiumDriver instances for local/CI and BrowserStack execution.
  */
-public class DriverFactory {
+public class  DriverFactory {
 
     private static final Logger log = LogManager.getLogger(DriverFactory.class);
 

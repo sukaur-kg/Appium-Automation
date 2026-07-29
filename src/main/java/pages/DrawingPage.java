@@ -20,12 +20,12 @@ public class DrawingPage extends BasePage {
     /*
     Method to click on the cart button
      */
-    public void clickOnMenuButton() {
+    public void clickOnMenuButton() throws Exception {
         waitForElement(menuButton).isDisplayed();
         WebUtils.click(menuButton);
     }
 
-    public void clickOnDrawingMenu() throws InterruptedException {
+    public void clickOnDrawingMenu() throws Exception {
         waitForElement(drawingButton).isDisplayed();
         WebUtils.click(drawingButton);
     }

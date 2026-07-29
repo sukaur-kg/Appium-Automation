@@ -1,0 +1,20 @@
+<!--<suite name="CrossPlatformSuite" parallel="tests" thread-count="2">-->
+
+<!--    <test name="Local Execution">-->
+<!--        <parameter name="sheetName" value="local"/>-->
+<!--        <classes>-->
+<!--            <class name="tests.DrawingTest"/>-->
+<!--            <class name="tests.CartTest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+<!--</suite>-->
+
+<suite name="CrossPlatformSuite">
+
+<test name="Local Execution">
+    <parameter name="sheetName" value="sequential"/>
+    <classes>
+        <class name="tests.CartTest"/>
+    </classes>
+</test>
+</suite>

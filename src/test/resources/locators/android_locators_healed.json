@@ -1,0 +1,10 @@
+{
+  "standard_user" : {
+    "type" : "xpath",
+    "value" : "//android.view.ViewGroup[@content-desc='test-standard_user']/android.widget.TextView",
+    "ai_healed" : true,
+    "ai_provider" : "ollama",
+    "ai_reasoning" : "The entity context implied by the ELEMENT NAME 'Standard User' exists in the page source as a content-desc attribute of an android.view.ViewGroup. The target value 'standard_user' is a child element within this context.",
+    "healed_at" : 1782127256396
+  }
+}

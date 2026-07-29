@@ -113,9 +113,7 @@ public class GestureUtils {
                 scroll(ScrollDirection.DOWN, SCROLL_RATIO);
                 Thread.sleep(1000);
             }
-
         }
-
     }
 
     public static void scrollAndClick(By byEl) {
@@ -131,7 +129,6 @@ public class GestureUtils {
                 scroll(ScrollDirection.DOWN, SCROLL_RATIO);
             }
         }
-
     }
 
     public static boolean isEndOfPage(String pageSource) {
@@ -148,7 +145,6 @@ public class GestureUtils {
             throw new Error("Scroll distance must be between 0 and 1");
         }
         Dimension size = DriverManager.getDriver().manage().window().getSize();
-        System.out.println(size);
         Point midPoint = new Point((int) (size.width * 0.5), (int) (size.height * 0.5));
         int bottom = midPoint.y + (int) (midPoint.y * scrollRatio);
         int top = midPoint.y - (int) (midPoint.y * scrollRatio);
@@ -225,13 +221,9 @@ public class GestureUtils {
 
         PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
         Sequence draw = new Sequence(finger, 1);
-
-        // Move to starting point
         draw.addAction(finger.createPointerMove(Duration.ZERO,
                 PointerInput.Origin.viewport(), startX, startY));
         draw.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
-
-        // Create zig-zag pattern
         int stepX = size.width / 5;
         for (int i = 1; i <= 5; i++) {
             int x = startX + (i * stepX);
@@ -272,7 +264,7 @@ public class GestureUtils {
                     return element;
                 }
             } catch (Exception e) {
-                // Element not found yet → scroll
+
             }
 
             PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");

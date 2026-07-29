@@ -19,14 +19,14 @@ public class CartPage extends BasePage {
     /*
     Method to click on the cart button
      */
-    public void clickOnCartButton() {
+    public void clickOnCartButton() throws Exception {
         WebUtils.click(cartButton);
     }
 
     /*
     Method to click on Continue Shopping Button
      */
-    public void clickOnContinueShoppingButton() throws InterruptedException {
+    public void clickOnContinueShoppingButton() throws Exception {
         waitForElement(continueShoppingButton).isDisplayed();
         WebUtils.click(continueShoppingButton);
     }
