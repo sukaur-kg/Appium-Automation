@@ -3,7 +3,7 @@
 <test name="Performance Test Execution">
     <parameter name="sheetName" value="performance"/>
     <classes>
-        <class name="tests.PerformanceTest"/>
+        <class name="tests.ProductsTest"/>
     </classes>
 </test>
 </suite>

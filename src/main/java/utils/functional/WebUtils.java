@@ -1,10 +1,19 @@
 package utils.functional;
 
 import driver.DriverManager;
+import failure.FailureAnalysis;
+import failure.FailureAnalysisEngine;
+import failure.FailureContext;
+import failure.FailureTracker;
+import failure.HealingRegistry;
+import healing.HealingService;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.ios.IOSDriver;
 import io.appium.java_client.remote.SupportsContextSwitching;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 import java.util.List;
@@ -15,19 +24,48 @@ import static utils.functional.WaitUtils.waitForElement;
 
 public class WebUtils {
 
-    public static WebElement getEl(By byLocator) {
-        return DriverManager.getDriver().findElement(byLocator);
+    private static final Logger log = LogManager.getLogger(WebUtils.class);
+
+    /**
+     * Finds an element. If the primary locator is not found, this is the
+     * single choke point where self-healing kicks in:
+     *
+     *   1. Look up the FailureContext that JSONUtils.findWithAI() registered
+     *      for this By (key, element hint, locator file).
+     *   2. Ask FailureAnalysisEngine (AI) to classify the failure.
+     *   3. Only if the AI says LOCATOR_FAILURE, call AIHealingEngine.heal()
+     *      LIVE — i.e. while the driver session is still open — to get a
+     *      working replacement locator, verified against the real screen.
+     *   4. If healing succeeds, return the healed element and the calling
+     *      test step continues normally (test can still pass). If healing
+     *      isn't attempted (no registered context, or category isn't a
+     *      locator issue) or fails, the original exception is rethrown so
+     *      the test fails normally and ExtentListener reports it.
+     *
+     * This is intentionally the ONLY place healing is triggered for normal
+     * element interactions — click/type/getAttribute all route through
+     * here — so every existing page object benefits without any changes.
+     */
+    public static WebElement getEl(By byLocator) throws Exception {
+        return HealingService.findElement(byLocator);
     }
 
     public static List<WebElement> getEls(By byLocator) {
         return DriverManager.getDriver().findElements(byLocator);
     }
 
-    public static void click(By byLocator) {
+    public static void click(By byLocator) throws Exception {
         getEl(byLocator).click();
     }
 
-    public static void type(By byLocator, String text) {
+    public static void click(WebElement byLocator) {
+        log.info("Element found after healing/original locator: {}", byLocator);
+        byLocator.click();
+
+        log.info("Click completed");
+    }
+
+    public static void type(By byLocator, String text) throws Exception {
         getEl(byLocator).sendKeys(text);
     }
 
@@ -39,7 +77,7 @@ public class WebUtils {
         return els.size();
     }
 
-    public static String getText(By byLocator) {
+    public static String getText(By byLocator) throws Exception {
         String str = "";
         if (DriverManager.getDriver() instanceof AndroidDriver) {
             str = getAttribute(byLocator, "text");
@@ -49,7 +87,7 @@ public class WebUtils {
         return str;
     }
 
-    public static String getAttribute(By byLocator, String attr) {
+    public static String getAttribute(By byLocator, String attr) throws Exception {
         return waitForElement(byLocator).getAttribute(attr);
     }
 
@@ -72,6 +110,11 @@ public class WebUtils {
     public static boolean isTextContains(WebElement el, String text) {
         return el.getText().contains(text);
     }
+
+    public static boolean isTextContains(By el, String text) throws Exception {
+        return getText(el).contains(text);
+    }
+
 
     public static Set<String> getContexts() {
         return ((SupportsContextSwitching) DriverManager.getDriver()).getContextHandles();

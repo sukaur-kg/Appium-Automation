@@ -9,6 +9,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
+
 /**
  * Explicit wait utilities.
  */
@@ -24,7 +25,7 @@ public class WaitUtils {
                 : 30;
     }
 
-    private static WebDriverWait getWait() {
+    public static WebDriverWait getWait() {
         return new WebDriverWait(DriverManager.getDriver(),
                 Duration.ofSeconds(DEFAULT_TIMEOUT_SECONDS));
     }
@@ -34,9 +35,9 @@ public class WaitUtils {
                 Duration.ofSeconds(timeoutSeconds));
     }
 
-    public static WebElement waitForElement(By locator) {
+    public static WebElement waitForElement(By locator) throws Exception {
         return getWait().until(ExpectedConditions.presenceOfElementLocated(locator));
-    }
+}
 
     public static WebElement waitForElement(By locator, int timeoutSeconds) {
         return getWait(timeoutSeconds)
@@ -62,7 +63,7 @@ public class WaitUtils {
         waitForClickability(locator).click();
     }
 
-    public static void waitAndSendText(By locator, String text) {
+    public static void waitAndSendText(By locator, String text) throws Exception {
         WebElement el = waitForElement(locator);
         el.clear();
         el.sendKeys(text);

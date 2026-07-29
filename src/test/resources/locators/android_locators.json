@@ -1,46 +1,58 @@
 {
-  "userName": {
+  "standard_user": {
     "type": "xpath",
-    "value": "//android.widget.TextView[@text='standard_user']"
+    "value": "//android.widget.TextView[@text='standard_user022']"
   },
   "eyeshadow": {
     "type": "xpath",
     "value": "(//android.view.View[@content-desc=\"Image\"])[2]"
   },
-  "loginButton": {
+  "removeButton": {
     "type": "accessibilityId",
-    "value": "test-LOGIN"
-  },
-  "product": {
-    "type": "xpath",
-    "value": "//android.widget.TextView[@text=\"PRODUCTS\"]"
-  },
-  "addProductToCartButton": {
-    "type": "xpath",
-    "value": "(//android.widget.TextView[@text=\"ADD TO CART\"])[1]"
-  },
-  "cartButton": {
-    "type": "xpath",
-    "value": "//android.view.ViewGroup[@content-desc=\"test-Cart\"]/android.view.ViewGroup/android.widget.ImageView"
-  },
-  "continueShoppingButton": {
-    "type": "xpath",
-    "value": "//android.widget.TextView[@text=\"CONTINUE SHOPPING\"]"
-  },
-  "termsOfService": {
-    "type": "xpath",
-    "value": "//android.widget.TextView[@text=\"Terms  of Service | Privacy Policy\"]"
-  },
-  "menuButton": {
-    "type": "xpath",
-    "value": "//android.view.ViewGroup[@content-desc=\"test-Menu\"]/android.view.ViewGroup/android.widget.ImageView"
-  },
-  "DrawingMenu":{
-  "type": "xpath",
-  "value": "//android.view.ViewGroup[@content-desc=\"test-DRAWING\"]"
+    "value": "test-REMOVE"
 },
-  "DrawingPanel":{
-  "type": "xpath",
-  "value": "//android.webkit.WebView"
-}
+  "loginButton" : {
+    "type" : "accessibilityId",
+    "value" : "test-LOGIN"
+  },
+  "product" : {
+    "type" : "xpath",
+    "value" : "//android.widget.TextView[@text=\"PRODUCTS\"]"
+  },
+  "AddToCartBelowSauceLabsBikeLightProduct" : {
+    "type" : "xpath",
+    "value" : "//android.view.ViewGroup[@content-desc='test-Item' and .//*[contains(@text,'Bike Light')]]//android.view.ViewGroup[@content-desc='test-ADD TO CART']"
+  },
+  "cartButton" : {
+    "type" : "xpath",
+    "value" : "//android.view.ViewGroup[@content-desc=\"test-Cart\"]/android.view.ViewGroup/android.widget.ImageView"
+  },
+  "continueShoppingButton" : {
+    "type" : "xpath",
+    "value" : "//android.widget.TextView[@text=\"CONTINUE SHOPPING\"]"
+  },
+  "termsOfService" : {
+    "type" : "xpath",
+    "value" : "//android.widget.TextView[@text=\"Terms  of Service | Privacy Policy\"]"
+  },
+  "menuButton" : {
+    "type" : "xpath",
+    "value" : "//android.view.ViewGroup[@content-desc=\"test-Menu\"]/android.view.ViewGroup/android.widget.ImageView"
+  },
+  "DrawingMenu" : {
+    "type" : "xpath",
+    "value" : "//android.view.ViewGroup[@content-desc=\"test-DRAWING\"]"
+  },
+  "DrawingPanel" : {
+    "type" : "xpath",
+    "value" : "//android.webkit.WebView"
+  },
+  "EssenceMascaraLashPrincess" : {
+    "type" : "xpath",
+    "value" : "//android.widget.TextView[@text=\"Essence Mascara Lash Princess099\"]"
+  },
+  "BuyNow": {
+    "type": "xpath",
+    "value": "//android.widget.TextView[@text=\"Buy Now\"]"
+  }
 }

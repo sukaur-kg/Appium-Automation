@@ -1,6 +1,5 @@
 package base;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
@@ -17,13 +16,12 @@ public class ConfigReader {
                 .getResourceAsStream("config.properties")) {
             if (stream == null) {
                 throw new RuntimeException(
-                        "config.properties not found on classpath. " +
-                                "Ensure it exists under src/test/resources/");
+                        "config.properties NOT FOUND on classpath");
             }
             props.load(stream);
-
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to load config.properties", e);
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("Failed to initialize ConfigReader", e);
         }
     }
 

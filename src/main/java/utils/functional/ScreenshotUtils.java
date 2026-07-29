@@ -21,15 +21,6 @@ public class ScreenshotUtils {
         }
     }
 
-//    public static void captureFullPageShot(String fileName) {
-//        File newImg = ((FirefoxDriver) AppDriver.getDriver()).getFullPageScreenshotAs(OutputType.FILE);
-//        try {
-//            FileUtils.copyFile(newImg, new File("./screenshot/" + fileName + ".jpg"));
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-//    }
-
     public static String getScreenshot(String imagename) throws IOException, IOException {
         TakesScreenshot ts = (TakesScreenshot) DriverManager.getDriver();
         File f = ts.getScreenshotAs(OutputType.FILE);

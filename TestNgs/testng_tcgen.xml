@@ -1,0 +1,9 @@
+<suite name="Tc Generation">
+
+<test name="TestCase Generation">
+    <parameter name="sheetName" value="sequential"/>
+        <classes>
+            <class name="tests.TcgenTest"/>
+        </classes>
+</test>
+</suite>

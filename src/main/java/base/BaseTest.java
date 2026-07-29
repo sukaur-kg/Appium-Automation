@@ -3,8 +3,8 @@ package base;
 import driver.DriverInitializer;
 import driver.DriverManager;
 import enums.ExecutionType;
+import healing.AIHealingEngine;
 import io.appium.java_client.AppiumDriver;
-import io.appium.java_client.android.AndroidDriver;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.JavascriptExecutor;
@@ -15,10 +15,6 @@ import utils.functional.ScreenshotUtils;
 
 import java.lang.reflect.Method;
 
-/**
- * Base class for all test classes.
- * Subclasses must implement initPageObjects() to wire up their page objects
- */
 public abstract class BaseTest {
 
     protected static final Logger log = LogManager.getLogger(BaseTest.class);
@@ -61,17 +57,27 @@ public abstract class BaseTest {
         AppiumDriver driver = DriverManager.getDriver();
         try {
             String execType = executionType.get();
-            if (driver != null && executionType != null
+            if (driver != null && execType != null
                     && execType.equalsIgnoreCase(ExecutionType.BROWSERSTACK.name())) {
                 markBrowserStackSession(driver, result);
             }
-            if (result.getStatus() == ITestResult.FAILURE) {
-                log.error("Test FAILED:", result.getMethod().getMethodName());
-                ScreenshotUtils.takeScreenshot(result.getMethod().getMethodName());
+            if (result.getStatus() == ITestResult.FAILURE && driver != null) {
+                String testName = result.getMethod().getMethodName();
+                String screenshotPath = ScreenshotUtils.takeScreenshot(testName);
+                TestArtifacts.setScreenshotPath(screenshotPath);
+                try {
+                    TestArtifacts.setPageSource(driver.getPageSource());
+                } catch (Exception e) {
+                    log.warn("Could not capture page source: {}", e.getMessage());
+                    TestArtifacts.setPageSource("Page source unavailable.");
+                }
+                log.error("Test FAILED: {}", testName);
             }
+
         } catch (Exception e) {
-            log.warn("Error in tearDown:", e.getMessage());
+            log.warn("Error in tearDown: {}", e.getMessage());
         } finally {
+            AIHealingEngine.clearHistory();
             DriverInitializer.quitDriver();
         }
     }
