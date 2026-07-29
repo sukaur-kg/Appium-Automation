@@ -18,9 +18,16 @@ public class LoginPage extends BasePage {
     /*
     Login to the application
      */
+    /*
+    Login to the application
+     */
     public void loginToApp() throws InterruptedException {
+        // 1. Wait for the Splash Screen to disappear (adjust time if needed)
+        Thread.sleep(4000);
+
+        // 2. Now that the Login page is loaded, scroll and click
         GestureUtils.scrollToElement(userName);
         WebUtils.click(userName);
         WebUtils.click(loginButton);
     }
-}
+    }

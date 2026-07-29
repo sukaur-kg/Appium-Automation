@@ -29,24 +29,61 @@ public class ExtentListener implements ITestListener {  // FIX: was "extends Bas
         log.info("Test passed: {} ({}ms)", result.getName(), durationMs);
     }
 
-    @Override
-    public void onTestFailure(ITestResult result) {
-        long durationMs = result.getEndMillis() - result.getStartMillis();
-        ExtentTestManager.getTest().log(Status.FAIL,
-                "Failed after " + durationMs + "ms — " + result.getThrowable().getMessage());
-        ExtentTestManager.getTest().log(Status.FAIL, result.getThrowable());
+//    @Override
+//    public void onTestFailure(ITestResult result) {
+//        long durationMs = result.getEndMillis() - result.getStartMillis();
+//        ExtentTestManager.getTest().log(Status.FAIL,
+//                "Failed after " + durationMs + "ms — " + result.getThrowable().getMessage());
+//        ExtentTestManager.getTest().log(Status.FAIL, result.getThrowable());
+//        String screenshotPath = ScreenshotUtils.takeScreenshot(result.getMethod().getMethodName());
+//        if (screenshotPath != null) {
+//            ExtentTestManager.getTest().addScreenCaptureFromPath(screenshotPath);
+//        }
+//    }
+public void onTestFailure(ITestResult result) {
+    // FIX: Check if test exists, if not (failed in @BeforeMethod), create it
+    if (ExtentTestManager.getTest() == null) {
+        ExtentTestManager.startTest(result.getMethod().getMethodName());
+    }
+
+    long durationMs = result.getEndMillis() - result.getStartMillis();
+    ExtentTestManager.getTest().log(Status.FAIL,
+            "Failed after " + durationMs + "ms — " + result.getThrowable().getMessage());
+    ExtentTestManager.getTest().log(Status.FAIL, result.getThrowable());
+
+    try {
         String screenshotPath = ScreenshotUtils.takeScreenshot(result.getMethod().getMethodName());
         if (screenshotPath != null) {
             ExtentTestManager.getTest().addScreenCaptureFromPath(screenshotPath);
         }
+    } catch (Exception e) {
+        log.warn("Could not take screenshot for failed test: {}", e.getMessage());
+    }
+}
+
+////    @Override
+////    public void onTestSkipped(ITestResult result) {
+////        ExtentTestManager.getTest().log(Status.SKIP, "Test skipped: " + result.getThrowable());
+////        log.warn("Test skipped: {}", result.getName());
+//    }
+@Override
+public void onTestSkipped(ITestResult result) {
+    // Ensure the test object exists in the extent manager
+    if (ExtentTestManager.getTest() == null) {
+        ExtentTestManager.startTest(result.getMethod().getMethodName());
     }
 
-    @Override
-    public void onTestSkipped(ITestResult result) {
-        ExtentTestManager.getTest().log(Status.SKIP, "Test skipped: " + result.getThrowable());
-        log.warn("Test skipped: {}", result.getName());
-    }
+    ExtentTestManager.getTest().log(Status.SKIP, "Test skipped: " + result.getThrowable());
 
+    // DIAGNOSTIC LOG: Print the exact underlying reason to the IntelliJ terminal console
+    log.warn("Test skipped: {} | Reason: {}",
+            result.getName(),
+            result.getThrowable() != null ? result.getThrowable().getMessage() : "No exception message provided");
+
+    if (result.getThrowable() != null) {
+        result.getThrowable().printStackTrace(); // Prints the exact line numbers causing the skip
+    }
+}
     @Override
     public void onFinish(ITestContext context) {
         ExtentManager.getInstance().flush();
