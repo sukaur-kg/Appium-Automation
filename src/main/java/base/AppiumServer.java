@@ -33,10 +33,13 @@ public class AppiumServer {
             logDir.mkdirs();
         }
 
-        // --- ENVIRONMENT VARIABLE INJECTION FIX FOR MACOS / INTELLIJ ---
+        // --- DYNAMIC ENVIRONMENT VARIABLE INJECTION FOR MACOS / INTELLIJ ---
+        String userHome = System.getProperty("user.home");
+        String defaultAndroidPath = userHome + "/Library/Android/sdk";
+
         String androidHome = System.getenv("ANDROID_HOME") != null
                 ? System.getenv("ANDROID_HOME")
-                : "/Users/atripathi/Library/Android/sdk";
+                : defaultAndroidPath;
 
         Map<String, String> env = new HashMap<>(System.getenv());
         env.put("ANDROID_HOME", androidHome);
@@ -45,7 +48,7 @@ public class AppiumServer {
         // Ensure platform-tools and emulator paths are appended to the process PATH
         String currentPath = env.getOrDefault("PATH", "");
         env.put("PATH", currentPath + ":" + androidHome + "/platform-tools:" + androidHome + "/emulator");
-        // -------------------------------------------------------------
+        // -------------------------------------------------------------------
 
         AppiumServiceBuilder builder = new AppiumServiceBuilder()
                 .withEnvironment(env) // Injects the environment map directly into the Appium process
