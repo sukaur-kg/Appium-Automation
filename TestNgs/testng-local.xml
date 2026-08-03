@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CrossPlatformSuite">
+
+    <test name="Local Execution">
+        <parameter name="sheetName" value="local"/>
+        <classes>
+            <class name="tests.CartTest"/>
+            <!-- Add additional test classes here as needed -->
+            <!-- <class name="tests.DrawingTest"/> -->
+        </classes>
+    </test>
+
+</suite>

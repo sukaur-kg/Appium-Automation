@@ -1,33 +1,27 @@
 package pages;
 
-import utils.functional.GestureUtils;
-import utils.functional.JSONUtils;
 import org.openqa.selenium.By;
+import utils.functional.JSONUtils;
 import utils.functional.WebUtils;
+
+import java.util.logging.Logger;
 
 public class LoginPage extends BasePage {
 
-    By userName;
-    By loginButton;
-
-    public LoginPage() {
-        userName = JSONUtils.getLocator(locators, "userName");
-        loginButton = JSONUtils.getLocator(locators, "loginButton");
-    }
+    Logger logger = Logger.getLogger(LoginPage.class.getName());
 
     /*
-    Login to the application
+     * Login to the application
      */
-    /*
-    Login to the application
-     */
-    public void loginToApp() throws InterruptedException {
-        // 1. Wait for the Splash Screen to disappear (adjust time if needed)
-        Thread.sleep(4000);
+    public void loginToApp() throws Exception {
 
-        // 2. Now that the Login page is loaded, scroll and click
-        GestureUtils.scrollToElement(userName);
+        By userName = JSONUtils.findWithAI(locators, "standard_user");
+        By loginButton = JSONUtils.findWithAI(locators, "loginButton");
+
+        // Allow splash screen to transition to the login page
+        Thread.sleep(3000);
+
         WebUtils.click(userName);
         WebUtils.click(loginButton);
     }
-    }
+}

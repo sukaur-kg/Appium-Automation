@@ -1,22 +1,24 @@
 package reporting;
-import com.aventstack.extentreports.ExtentReports;
+
 import com.aventstack.extentreports.ExtentTest;
 
-/*
-Creates and returns individual test logs for reporting, supports parallel execution.
- */
 public class ExtentTestManager {
 
-        private static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
-        private static ExtentReports extent = ExtentManager.getInstance();
+    private static final ThreadLocal<ExtentTest> test = new ThreadLocal<>();
 
-        public static ExtentTest startTest(String testName) {
-            ExtentTest t = extent.createTest(testName);
-            test.set(t);
-            return t;
-        }
+    public static synchronized ExtentTest startTest(String testName) {
+        ExtentTest extentTest =
+                ExtentManager.getInstance().createTest(testName);
 
-        public static ExtentTest getTest() {
-            return test.get();
-        }
+        test.set(extentTest);
+        return extentTest;
     }
+
+    public static ExtentTest getTest() {
+        return test.get();
+    }
+
+    public static void unload() {
+        test.remove();
+    }
+}

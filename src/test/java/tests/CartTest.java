@@ -11,15 +11,17 @@ import reporting.ExtentListener;
 @Listeners(ExtentListener.class)
 public class CartTest extends BaseTest {
 
+    // --- SCENARIO 1: ADD PRODUCT WITH WEAK SIGNAL ---
     @Test(dataProvider = "deviceMatrix")
     public void addProductToCart(String platform,
                                  String deviceName,
                                  String platformVersion,
                                  String executionType,
-                                 String port, String appPackage,
+                                 String port,
+                                 String appPackage,
                                  String appActivity,
                                  String automationName,
-                                 String bundleId) throws InterruptedException {
+                                 String bundleId) throws Exception {
 
         LoginPage loginPage = new LoginPage();
         ProductPage productPage = new ProductPage();
@@ -43,9 +45,15 @@ public class CartTest extends BaseTest {
 
     // --- SCENARIO 2: WI-FI SOURCE CHANGE (Wi-Fi to Cellular) ---
     @Test(dataProvider = "deviceMatrix")
-    public void testWifiToCellularFallback(String platform, String deviceName, String platformVersion,
-                                           String executionType, String port, String appPackage,
-                                           String appActivity, String automationName, String bundleId) throws InterruptedException {
+    public void testWifiToCellularFallback(String platform,
+                                           String deviceName,
+                                           String platformVersion,
+                                           String executionType,
+                                           String port,
+                                           String appPackage,
+                                           String appActivity,
+                                           String automationName,
+                                           String bundleId) throws Exception {
         System.out.println("LOG: Starting Wi-Fi to Cellular Fallback Test");
 
         LoginPage loginPage = new LoginPage();
@@ -66,9 +74,15 @@ public class CartTest extends BaseTest {
 
     // --- SCENARIO 3: CIRCUIT-SWITCHED FALLBACK (CSFB) ---
     @Test(dataProvider = "deviceMatrix")
-    public void testIncomingCallInterruption(String platform, String deviceName, String platformVersion,
-                                             String executionType, String port, String appPackage,
-                                             String appActivity, String automationName, String bundleId) throws InterruptedException {
+    public void testIncomingCallInterruption(String platform,
+                                             String deviceName,
+                                             String platformVersion,
+                                             String executionType,
+                                             String port,
+                                             String appPackage,
+                                             String appActivity,
+                                             String automationName,
+                                             String bundleId) throws Exception {
         System.out.println("LOG: Starting CSFB Incoming Call Interruption Test");
 
         LoginPage loginPage = new LoginPage();
