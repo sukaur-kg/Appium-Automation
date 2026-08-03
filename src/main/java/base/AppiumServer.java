@@ -8,6 +8,8 @@ import io.appium.java_client.service.local.flags.GeneralServerFlag;
 import java.io.File;
 import java.net.URL;
 import java.time.Duration;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Wraps AppiumDriverLocalService startup/shutdown.
@@ -31,7 +33,25 @@ public class AppiumServer {
             logDir.mkdirs();
         }
 
+        // --- DYNAMIC ENVIRONMENT VARIABLE INJECTION FOR MACOS / INTELLIJ ---
+        String userHome = System.getProperty("user.home");
+        String defaultAndroidPath = userHome + "/Library/Android/sdk";
+
+        String androidHome = System.getenv("ANDROID_HOME") != null
+                ? System.getenv("ANDROID_HOME")
+                : defaultAndroidPath;
+
+        Map<String, String> env = new HashMap<>(System.getenv());
+        env.put("ANDROID_HOME", androidHome);
+        env.put("ANDROID_SDK_ROOT", androidHome);
+
+        // Ensure platform-tools and emulator paths are appended to the process PATH
+        String currentPath = env.getOrDefault("PATH", "");
+        env.put("PATH", currentPath + ":" + androidHome + "/platform-tools:" + androidHome + "/emulator");
+        // -------------------------------------------------------------------
+
         AppiumServiceBuilder builder = new AppiumServiceBuilder()
+                .withEnvironment(env) // Injects the environment map directly into the Appium process
                 .withArgument(GeneralServerFlag.LOG_LEVEL,     ConfigReader.get("server.loglevel"))
                 .withArgument(GeneralServerFlag.SESSION_OVERRIDE)
                 .withArgument(GeneralServerFlag.ALLOW_INSECURE, ConfigReader.get("server.allow_insecure"))

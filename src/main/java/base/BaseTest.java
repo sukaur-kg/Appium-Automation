@@ -5,6 +5,7 @@ import driver.DriverManager;
 import enums.ExecutionType;
 import healing.AIHealingEngine;
 import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.android.AndroidDriver;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.JavascriptExecutor;
@@ -12,14 +13,20 @@ import org.testng.ITestResult;
 import org.testng.annotations.*;
 import utils.functional.ExcelUtils;
 import utils.functional.ScreenshotUtils;
+import utils.network.NetworkManager;
 
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class BaseTest {
 
     protected static final Logger log = LogManager.getLogger(BaseTest.class);
     protected ThreadLocal<String> executionType = new ThreadLocal<>();
     private String sheetName;
+
+    // --- PROTECTED NETWORK MANAGER FOR TEST INHERITANCE ---
+    protected NetworkManager network;
 
     @Parameters("sheetName")
     @BeforeClass
@@ -30,11 +37,29 @@ public abstract class BaseTest {
     @DataProvider(name = "deviceMatrix", parallel = true)
     public Object[][] getDevices() throws Exception {
         String path = System.getProperty("user.dir") + ConfigReader.get("datasheet.path");
-        return ExcelUtils.getDeviceData(path, sheetName);
+        Object[][] allData = ExcelUtils.getDeviceData(path, sheetName);
+
+        if (allData == null || allData.length == 0) {
+            return new Object[0][0];
+        }
+
+        // Clean ghost/blank rows from Excel at the source
+        List<Object[]> validRows = new ArrayList<>();
+        for (Object[] row : allData) {
+            if (row != null && row.length > 0 && row[0] != null && !row[0].toString().trim().isEmpty()) {
+                validRows.add(row);
+            }
+        }
+        return validRows.toArray(new Object[0][]);
     }
 
     @BeforeMethod(alwaysRun = true)
     public void setUp(Method method, Object[] testData) throws Exception {
+        if (testData == null || testData.length == 0) {
+            log.info("Skipping driver setup for non-data-driven context method: {}", method.getName());
+            return;
+        }
+
         String platform        = testData[0].toString();
         String deviceName      = testData[1].toString();
         String platformVersion = testData[2] != null ? testData[2].toString() : "";
@@ -50,6 +75,12 @@ public abstract class BaseTest {
                 platform, execType, deviceName, platformVersion,
                 port, appPackage, appActivity, automationName, bundleId
         );
+
+        // --- INSTANTIATE NETWORK MANAGER FOR ACTIVE ANDROID SESSION ---
+        AppiumDriver baseDriver = DriverManager.getDriver();
+        if (baseDriver instanceof AndroidDriver) {
+            this.network = new NetworkManager((AndroidDriver) baseDriver);
+        }
     }
 
     @AfterMethod(alwaysRun = true)
@@ -77,7 +108,18 @@ public abstract class BaseTest {
         } catch (Exception e) {
             log.warn("Error in tearDown: {}", e.getMessage());
         } finally {
-            AIHealingEngine.clearHistory();
+            // --- SAFE HARDWARE & NETWORK RESET AFTER EACH TEST ---
+            if (network != null) {
+                try {
+                    network.restoreFullSignal();
+                    network.enableWiFi();
+                } catch (Exception ignored) {}
+            }
+
+            try {
+                AIHealingEngine.clearHistory();
+            } catch (Exception ignored) {}
+
             DriverInitializer.quitDriver();
         }
     }

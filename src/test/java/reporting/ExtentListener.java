@@ -65,6 +65,10 @@ public class ExtentListener implements ITestListener {
      */
     @Override
     public void onTestFailure(ITestResult result) {
+        // Ensure extent test object exists even if failure occurred in @BeforeMethod
+        if (ExtentTestManager.getTest() == null) {
+            ExtentTestManager.startTest(result.getMethod().getMethodName());
+        }
 
         ExtentTest test = ExtentTestManager.getTest();
         if (test != null) {
@@ -78,11 +82,25 @@ public class ExtentListener implements ITestListener {
 
     @Override
     public void onTestSkipped(ITestResult result) {
+        // Ensure extent test object exists
+        if (ExtentTestManager.getTest() == null) {
+            ExtentTestManager.startTest(result.getMethod().getMethodName());
+        }
+
         ExtentTest test = ExtentTestManager.getTest();
         if (test != null) {
             test.log(Status.SKIP, "Test skipped: " + result.getThrowable());
         }
-        log.warn("Test skipped: {}", result.getName());
+
+        // DIAGNOSTIC LOG: Print the exact underlying reason to the terminal console
+        log.warn("Test skipped: {} | Reason: {}",
+                result.getName(),
+                result.getThrowable() != null ? result.getThrowable().getMessage() : "No exception message provided");
+
+        if (result.getThrowable() != null) {
+            result.getThrowable().printStackTrace(); // Prints exact stack trace for skipped tests
+        }
+
         FailureTracker.clear();
     }
 
@@ -94,7 +112,6 @@ public class ExtentListener implements ITestListener {
     }
 
     private void addAIFailureAnalysis(ITestResult result) {
-
         ExtentTest test = ExtentTestManager.getTest();
         try {
             Throwable throwable = result.getThrowable();
@@ -107,11 +124,7 @@ public class ExtentListener implements ITestListener {
             String pageSource = TestArtifacts.getPageSource();
             ctx.setPageSource(pageSource != null ? pageSource : "Page source unavailable.");
 
-            // Pick up whatever locator was in play when the failure happened,
-            // and — critically — any live healing outcome WebUtils already
-            // recorded for it (isHealingAttempted/isHealingSucceeded live on
-            // the FailureAnalysis we build below, not on FailureContext, so
-            // we re-derive the flags from a sentinel field instead).
+            // Pick up whatever locator was in play when the failure happened
             FailureContext locatorCtx = FailureTracker.get();
             boolean liveHealingAttempted = false;
             if (locatorCtx != null) {
@@ -120,22 +133,12 @@ public class ExtentListener implements ITestListener {
                 ctx.setFailedBy(locatorCtx.getFailedBy());
                 ctx.setElementHint(locatorCtx.getElementHint());
                 ctx.setLocatorFile(locatorCtx.getLocatorFile());
-                // WebUtils stamps the exception message onto the context at
-                // the moment of failure — its presence tells us a locator
-                // lookup actually failed and went through the healing path,
-                // as opposed to some other unrelated assertion/app failure.
                 liveHealingAttempted = locatorCtx.getFailedLocatorKey() != null;
             }
 
             log.info("[ExtentListener] Running AI failure analysis for '{}'", ctx.getTestName());
             FailureAnalysis analysis = FailureAnalysisEngine.analyze(ctx);
 
-            // Live healing (if any) already happened inside WebUtils, in the
-            // same try where the original NoSuchElementException was caught.
-            // If we got here at all (test ended in FAILURE), that attempt
-            // did NOT succeed — a successful live heal lets the test pass
-            // and never reaches onTestFailure at all. So if a locator was
-            // involved, mark it as attempted-but-not-succeeded for the report.
             if (liveHealingAttempted) {
                 analysis.setHealingAttempted(true);
                 analysis.setHealingSucceeded(false);
@@ -163,7 +166,6 @@ public class ExtentListener implements ITestListener {
         }
     }
 
-
     private void renderAnalysisBlock(FailureAnalysis a) {
         ExtentTest test = ExtentTestManager.getTest();
         if (test == null) return;
@@ -172,8 +174,7 @@ public class ExtentListener implements ITestListener {
         test.info(row("Root Cause",     a.getRootCause()));
         test.info(row("Confidence",     a.getConfidence()));
         test.info(row("Recommendation", a.getRecommendation()));
-        test.info(row("Healing Status",
-                healingBadge(a.isHealingSucceeded())));
+        test.info(row("Healing Status", healingBadge(a.isHealingSucceeded())));
 
         if (a.isHealingSucceeded()) {
             test.info("<i>Healed locator persisted. Will be used automatically next run.</i>");
@@ -182,7 +183,6 @@ public class ExtentListener implements ITestListener {
         }
         test.info(divider(""));
     }
-
 
     private static String divider(String label) {
         return "<hr style='border:1px dashed #888;margin:6px 0;'>" +
@@ -194,8 +194,8 @@ public class ExtentListener implements ITestListener {
                 "<tr><td style='width:160px;font-weight:bold;vertical-align:top;color:#555;'>"
                 + label + ":</td><td>" + value + "</td></tr></table>";
     }
-    private static String healingBadge(boolean healed) {
 
+    private static String healingBadge(boolean healed) {
         if (healed) {
             return "<span style='background:#4CAF50;" +
                     "color:white;" +
